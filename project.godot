@@ -48,7 +48,7 @@ driver/enable_input=true
 
 Net="*res://net.gd"
 Settings="*res://settings.gd"
-Transition="*res://transition.gd"
+Transition="*res://menu/transition.tscn"
 Matchmaking="*res://matchmaking/matchmaking.gd"
 SimpleGrass="*uid://bfq0snth8sj3h"
 ControllerNavigation="*res://menu/controller_navigation.gd"
@@ -67,7 +67,7 @@ project/assembly_name="flowstate"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/simplegrasstextured/plugin.cfg")
+enabled=PackedStringArray("res://addons/deformablemesh/plugin.cfg", "res://addons/simplegrasstextured/plugin.cfg")
 
 [input]
 

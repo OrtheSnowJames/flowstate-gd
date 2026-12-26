@@ -1,13 +1,19 @@
 # the waiting room everyone who connects sits here with no body in the pool
 extends Node3D
 
-const PLAYER_LIST := preload("res://menu/player_list.tscn")
+const PLAYER_LIST := preload("res://menu/dialogs/player_list.tscn")
 
-@onready var _menu_screen: Control = $UI/MenuScreen
+@onready var _menu_screen: Control = $UI/Scroll/MenuScreen
+@onready var _page: Control = $UI/Scroll/MenuScreen/Lobby
 @onready var _count: Label = $UI/Count
 
 
 func _ready() -> void:
+	_page.get_node("Start").pressed.connect(_on_start)
+	_page.get_node("Players").pressed.connect(_on_view_players)
+	_page.get_node("Rooms").pressed.connect(CouchParty.open_panel)
+	_page.get_node("Leave").pressed.connect(_on_leave)
+	_menu_screen.show_page("Lobby")
 	Net.lobby_changed.connect(_refresh)
 	CouchParty.changed.connect(_refresh)
 	# the host pressing start doesnt change the roster so it wouldnt reach _refresh through
@@ -37,23 +43,20 @@ func _refresh() -> void:
 	_count.text = "%s\n%d / %d players  -  Red %d / Blue %d" % [Net.game_mode_name(), count, Net.MAX_PLAYERS, red, blue]
 	$UI/RoomCode.text = "Room Code: " + Net.room_code if not Net.room_code.is_empty() else ""
 
-	var choices: Array = []
-	if multiplayer.is_server() or not Net.is_online():
-		choices.append({"label": "Waiting for party..." if CouchParty.leader() and not CouchParty.ready_for_match() else "Start", "on_press": _on_start})
-	else:
-		choices.append({"label": "Waiting for host", "on_press": _noop})
-	choices.append({"label": "View Players", "on_press": _on_view_players})
-	if CouchParty.active():
-		choices.append({"label": "Rooms", "on_press": CouchParty.open_panel})
-	choices.append({"label": "Leave", "on_press": _on_leave})
-	_menu_screen.show_buttons(choices)
+	var hosting := multiplayer.is_server() or not Net.is_online()
+	var start_button = _page.get_node("Start")
+	start_button.disabled = not hosting
+	start_button.button_text = ("Waiting for party..." if CouchParty.leader() and not CouchParty.ready_for_match() else "Start") if hosting else "Waiting for host"
+	_page.get_node("Rooms").visible = CouchParty.active()
+	_page.get_node("Starting").hide()
 
 
 const PLAYER_SCRIPT := preload("res://water/player.gd")
 
 
 func _on_round_loading() -> void:
-	_menu_screen.show_buttons([{"label": "Starting...", "on_press": _noop}])
+	for child in _page.get_children():
+		child.visible = child.name == "Starting"
 
 
 func _on_start() -> void:
@@ -71,10 +74,6 @@ func _on_view_players() -> void:
 	Transition.add_child(list)
 	tree_exiting.connect(list.queue_free)
 	list.open()
-
-
-func _noop() -> void:
-	pass
 
 
 func _on_copy_code() -> void:

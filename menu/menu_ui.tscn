@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/menu_screen.gd" id="5_menuscreen"]
+[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://menu/pages/root.tscn" id="root"]
+[ext_resource type="PackedScene" path="res://menu/pages/play.tscn" id="play"]
+[ext_resource type="PackedScene" path="res://menu/pages/custom_server.tscn" id="custom_server"]
+[ext_resource type="PackedScene" path="res://menu/pages/settings.tscn" id="settings"]
+[ext_resource type="PackedScene" path="res://menu/pages/audio.tscn" id="audio"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="MenuScroll" type="ScrollContainer" parent="." unique_id=2085621269]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="MenuScreen" type="VBoxContainer" parent="MenuScroll" unique_id=900000001]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+script = ExtResource("5_menuscreen")
+
+[node name="Root" parent="MenuScroll/MenuScreen" instance=ExtResource("root")]
+layout_mode = 2
+visible = true
+
+[node name="Play" parent="MenuScroll/MenuScreen" instance=ExtResource("play")]
+layout_mode = 2
+visible = false
+
+[node name="CustomServer" parent="MenuScroll/MenuScreen" instance=ExtResource("custom_server")]
+layout_mode = 2
+visible = false
+
+[node name="Settings" parent="MenuScroll/MenuScreen" instance=ExtResource("settings")]
+layout_mode = 2
+visible = false
+
+[node name="Audio" parent="MenuScroll/MenuScreen" instance=ExtResource("audio")]
+layout_mode = 2
+visible = false
+
+[node name="GuestMenu" type="MarginContainer" parent="." groups=["couch_guest_menu", "controller_menu"]]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="GuestMenu"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Message" type="Label" parent="GuestMenu/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Host is choosing an option (probably)"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Rooms" parent="GuestMenu/VBox" instance=ExtResource("button") groups=["menu_guest_rooms"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Rooms"

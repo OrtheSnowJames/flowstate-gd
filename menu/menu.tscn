@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c4uvje3vnu4ii" path="res://water/ocean1.tscn" id="1_j0t7f"]
 [ext_resource type="Script" uid="uid://b4ci0sn56recd" path="res://menu/menu.gd" id="2_menu"]
 [ext_resource type="PackedScene" uid="uid://bqp3xw7mlvn2f" path="res://water/player.tscn" id="3_player"]
-[ext_resource type="Script" uid="uid://gpkvi5vntabh" path="res://menu/menu_screen.gd" id="5_menuscreen"]
+[ext_resource type="PackedScene" path="res://menu/menu_ui.tscn" id="5_menuscreen"]
 
 [node name="Menu" type="Node3D" unique_id=1946435144]
 script = ExtResource("2_menu")
@@ -23,54 +23,4 @@ take_over_camera = false
 transform = Transform3D(0.3092244, 0.07972919, -0.9476411, -0.024732945, 0.9968166, 0.07579595, 0.95066744, 0, 0.31021193, -67.14825, 23.90173, 13.267788)
 current = true
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=425421991]
-
-[node name="MenuScroll" type="ScrollContainer" parent="UI" unique_id=2085621269]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = 24.0
-offset_right = -32.0
-offset_bottom = -24.0
-grow_horizontal = 2
-grow_vertical = 2
-follow_focus = true
-horizontal_scroll_mode = 0
-
-[node name="MenuScreen" type="Control" parent="UI/MenuScroll" unique_id=900000001]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 1
-script = ExtResource("5_menuscreen")
-
-[node name="GuestMenu" type="MarginContainer" parent="UI" groups=["couch_guest_menu"]]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = 24.0
-offset_right = -32.0
-offset_bottom = -24.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="UI/GuestMenu"]
-layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="Message" type="Label" parent="UI/GuestMenu/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Host is choosing an option (probably)"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Buttons" type="Control" parent="UI/GuestMenu/VBox"]
-custom_minimum_size = Vector2(0, 140)
-layout_mode = 2
-mouse_filter = 1
-script = ExtResource("5_menuscreen")
+[node name="UI" parent="." instance=ExtResource("5_menuscreen")]

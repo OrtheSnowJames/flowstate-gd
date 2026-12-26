@@ -1,20 +1,76 @@
 # menu screen state machine root play settings play solo play connect to localhost back
 extends Node3D
 
-const NAME_PROMPT := preload("res://prompts/name_prompt.tscn")
-const SERVER_PROMPT := preload("res://prompts/server_prompt.tscn")
+const NAME_PROMPT := preload("res://menu/dialogs/name_prompt.tscn")
+const SERVER_PROMPT := preload("res://menu/dialogs/server_prompt.tscn")
 
 @onready var _menu_screen: Control = $UI/MenuScroll/MenuScreen
 var _couch_guest := false
 
 
 func _ready() -> void:
+	_bind_button("menu_root_play", _show_play)
+	_bind_button("menu_root_settings", _show_settings)
+	_bind_button("menu_root_rooms", CouchParty.open_panel)
+	_bind_button("menu_root_enter_vr", _toggle_vr)
+	_bind_button("menu_root_real_vr", VR.enter_immersive)
+	_bind_button("menu_root_exit_vr", VR.exit_immersive)
+	_bind_button("menu_root_quit", _quit)
+	_bind_button("menu_play_quick_play", Matchmaking.quick_play)
+	_bind_button("menu_play_join_code", _open_code_prompt)
+	_bind_button("menu_play_solo_play", _on_solo_play)
+	_bind_button("menu_play_localhost", _on_connect_localhost)
+	_bind_button("menu_play_custom_server", _show_custom_server)
+	_bind_button("menu_play_back", _show_root)
+	_bind_button("menu_custom_server_join", _open_server_prompt.bind(false))
+	_bind_button("menu_custom_server_host", _open_server_prompt.bind(true))
+	_bind_button("menu_custom_server_back", _show_play)
+	_bind_button("menu_settings_name_voice", _on_edit_name)
+	_bind_button("menu_settings_audio", _show_audio_settings)
+	_bind_button("menu_settings_prompts", _toggle_movement_prompts)
+	_bind_button("menu_settings_exponential", _toggle_exponential_sensitivity)
+	_bind_button("menu_settings_back", _show_root)
+	_bind_button("menu_audio_music", _toggle_music)
+	_bind_button("menu_audio_back", _show_settings)
+	_bind_stepper("menu_settings_frame_limit", _change_frame_limit.bind(-1), _change_frame_limit.bind(1))
+	_bind_stepper("menu_settings_camera_height", _dec_camera_height, _inc_camera_height)
+	_bind_stepper("menu_settings_camera_angle", _dec_camera_angle, _inc_camera_angle)
+	_bind_stepper("menu_settings_turn_speed", _dec_turn_speed, _inc_turn_speed)
+	_bind_stepper("menu_audio_music_volume", _change_audio_volume.bind("music_volume", -10), _change_audio_volume.bind("music_volume", 10))
+	_bind_stepper("menu_audio_voice_volume", _change_audio_volume.bind("voice_volume", -10), _change_audio_volume.bind("voice_volume", 10))
+	_bind_button("menu_guest_rooms", CouchParty.open_panel)
 	VR.mode_changed.connect(func():
-		if _menu_screen._heading.visible:
+		if _menu_screen.current_page == "Root":
 			_show_root())
 	_show_root()
 	CouchParty.changed.connect(_refresh_couch_guest)
 	_refresh_couch_guest()
+
+
+func _menu_control(group: StringName) -> Control:
+	for control in get_tree().get_nodes_in_group(group):
+		if control is Control and is_ancestor_of(control):
+			return control
+	return null
+
+
+func _set_control(group: StringName, property: StringName, value: Variant) -> void:
+	var control := _menu_control(group)
+	if control:
+		control.set(property, value)
+
+
+func _bind_button(group: StringName, callback: Callable) -> void:
+	var button := _menu_control(group) as BaseButton
+	if button:
+		button.pressed.connect(callback)
+
+
+func _bind_stepper(group: StringName, decrease: Callable, increase: Callable) -> void:
+	var stepper := _menu_control(group)
+	if stepper:
+		stepper.left_pressed.connect(func(): stepper.amount_text = decrease.call())
+		stepper.right_pressed.connect(func(): stepper.amount_text = increase.call())
 
 
 func _refresh_couch_guest() -> void:
@@ -24,54 +80,31 @@ func _refresh_couch_guest() -> void:
 	_couch_guest = guest
 	$UI/MenuScroll.visible = not guest
 	$UI/GuestMenu.visible = guest
-	if guest:
-		$UI/GuestMenu/VBox/Buttons.show_buttons([
-			{"label": "Rooms", "on_press": CouchParty.open_panel},
-		])
-	else:
+	if not guest:
 		_show_root()
 
 
 # screens
 func _show_root() -> void:
-	var choices := [
-		{"label": "Play", "on_press": _show_play},
-		{"label": "Settings", "on_press": _show_settings},
-	]
-	if VR.immersive:
-		choices.append({"label": "Exit VR", "on_press": VR.exit_immersive})
-	else:
-		if VR.active:
-			choices.append({"label": "Rooms", "on_press": CouchParty.open_panel})
-			choices.append({"label": "Real VR", "on_press": VR.enter_immersive})
-		else:
-			choices.append({"label": "Enter VR", "on_press": _toggle_vr})
-		choices.append({"label": "Quit", "on_press": _quit})
-	_menu_screen.show_buttons(choices, "FLOWSTATE")
+	_set_control("menu_root_rooms", "visible", VR.active and not VR.immersive)
+	_set_control("menu_root_enter_vr", "visible", not VR.active and not VR.immersive)
+	_set_control("menu_root_real_vr", "visible", VR.active and not VR.immersive)
+	_set_control("menu_root_exit_vr", "visible", VR.immersive)
+	_set_control("menu_root_quit", "visible", not VR.immersive)
+	_menu_screen.show_page("Root")
 
 
 func _show_play() -> void:
 	var connect_label := "Connect to Localhost"
 	if Net.online_penalty_remaining() > 0:
 		connect_label = "Online Penalty: %s" % Net.online_penalty_text()
-	_menu_screen.show_buttons([
-		{"label": "Quick Play", "on_press": Matchmaking.quick_play},
-		{"label": "Join Code", "on_press": _open_code_prompt},
-		{"label": "Solo Play", "on_press": _on_solo_play},
-		{"label": connect_label, "on_press": _on_connect_localhost},
-		{"label": "Custom Server", "on_press": _show_custom_server},
-		{"label": "Back", "on_press": _show_root},
-	])
+	_set_control("menu_play_localhost", "button_text", connect_label)
+	_menu_screen.show_page("Play")
 
 
 func _show_custom_server() -> void:
-	var choices := [
-		{"label": "Join", "on_press": _open_server_prompt.bind(false)},
-	]
-	if not VR.quest_standalone:
-		choices.append({"label": "Host", "on_press": _open_server_prompt.bind(true)})
-	choices.append({"label": "Back", "on_press": _show_play})
-	_menu_screen.show_buttons(choices)
+	_set_control("menu_custom_server_host", "visible", not VR.quest_standalone)
+	_menu_screen.show_page("CustomServer")
 
 
 func _toggle_vr() -> void:
@@ -112,25 +145,13 @@ func _open_code_prompt() -> void:
 
 
 func _show_settings() -> void:
-	var buttons := [
-		{"label": "Name and Voice Chat", "on_press": _on_edit_name},
-		{"label": "Audio", "on_press": _show_audio_settings},
-		{"label": "Gameplay Prompts: %s" % ("On" if Settings.show_movement_prompts else "Off"),
-			"on_press": _toggle_movement_prompts},
-		{"type": "stepper", "label": "Frame Limit", "value": _frame_limit_text(),
-			"on_left": _change_frame_limit.bind(-1), "on_right": _change_frame_limit.bind(1)},
-		{"type": "stepper", "label": "Camera Height", "value": "%.1fm" % Settings.camera_hover_height,
-			"on_left": _dec_camera_height, "on_right": _inc_camera_height},
-		{"type": "stepper", "label": "Angle", "value": "%d°" % int(Settings.camera_pitch_deg),
-			"on_left": _dec_camera_angle, "on_right": _inc_camera_angle},
-		{"type": "stepper", "label": "A/D Sensitivity", "value": "%.1f" % Settings.turn_speed,
-			"on_left": _dec_turn_speed, "on_right": _inc_turn_speed},
-		{"label": "Exponential Sensitivity: %s" % (
-			"On" if Settings.exponential_turn_sensitivity else "Off"),
-			"on_press": _toggle_exponential_sensitivity},
-	]
-	buttons.append({"label": "Back", "on_press": _show_root})
-	_menu_screen.show_buttons(buttons)
+	_set_control("menu_settings_prompts", "button_text", "Gameplay Prompts: %s" % ("On" if Settings.show_movement_prompts else "Off"))
+	_set_control("menu_settings_frame_limit", "amount_text", _frame_limit_text())
+	_set_control("menu_settings_camera_height", "amount_text", "%.1fm" % Settings.camera_hover_height)
+	_set_control("menu_settings_camera_angle", "amount_text", "%d°" % int(Settings.camera_pitch_deg))
+	_set_control("menu_settings_turn_speed", "amount_text", "%.1f" % Settings.turn_speed)
+	_set_control("menu_settings_exponential", "button_text", "Exponential Sensitivity: %s" % ("On" if Settings.exponential_turn_sensitivity else "Off"))
+	_menu_screen.show_page("Settings")
 
 
 func _toggle_movement_prompts() -> void:
@@ -248,16 +269,10 @@ func _on_connect_localhost() -> void:
 
 
 func _show_audio_settings() -> void:
-	_menu_screen.show_buttons([
-		{"label": "Music: %s" % ("On" if Settings.music_enabled else "Off"), "on_press": _toggle_music},
-		{"type": "stepper", "label": "Music Volume", "value": "%d%%" % Settings.music_volume,
-			"on_left": _change_audio_volume.bind("music_volume", -10), "on_right": _change_audio_volume.bind("music_volume", 10)},
-		{"type": "stepper", "label": "Voice Chat Volume", "value": "%d%%" % Settings.voice_volume,
-			"on_left": _change_audio_volume.bind("voice_volume", -10), "on_right": _change_audio_volume.bind("voice_volume", 10)},
-		{"type": "text", "label": "Music Credits"},
-		{"type": "link", "label": "LuckyEv_Real", "url": "https://www.youtube.com/@LuckyEv_Real"},
-		{"label": "Back", "on_press": _show_settings},
-	])
+	_set_control("menu_audio_music", "button_text", "Music: %s" % ("On" if Settings.music_enabled else "Off"))
+	_set_control("menu_audio_music_volume", "amount_text", "%d%%" % Settings.music_volume)
+	_set_control("menu_audio_voice_volume", "amount_text", "%d%%" % Settings.voice_volume)
+	_menu_screen.show_page("Audio")
 
 
 func _toggle_music() -> void:

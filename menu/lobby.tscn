@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c4uvje3vnu4ii" path="res://water/ocean1.tscn" id="1_ocean"]
 [ext_resource type="Script" path="res://menu/lobby.gd" id="2_lobby"]
 [ext_resource type="Script" path="res://menu/menu_screen.gd" id="3_menuscreen"]
+[ext_resource type="PackedScene" path="res://menu/pages/lobby.tscn" id="5_page"]
 [ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="4_font"]
 
 [node name="Lobby" type="Node3D"]
@@ -41,13 +42,24 @@ tooltip_text = "Copy room code"
 flat = true
 mouse_default_cursor_shape = 2
 
-[node name="MenuScreen" type="Control" parent="UI"]
+[node name="Scroll" type="ScrollContainer" parent="UI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 24.0
 offset_top = 160.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = -24.0
+offset_bottom = -24.0
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="MenuScreen" type="VBoxContainer" parent="UI/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("3_menuscreen")
+
+[node name="Lobby" parent="UI/Scroll/MenuScreen" instance=ExtResource("5_page")]
+layout_mode = 2
 
 [connection signal="pressed" from="UI/RoomCode" to="." method="_on_copy_code"]

@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cx6l3bjykl66e"]
 
 [ext_resource type="Script" path="res://prompts/name_prompt.gd" id="1_prompt"]
 [ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="3_font"]
@@ -14,34 +14,35 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="NamePrompt" type="Control"]
+[node name="NamePrompt" type="Control" unique_id=657754429]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("1_prompt")
 
-[node name="Backdrop" type="ColorRect" parent="."]
-anchors_preset = 15
+[node name="Backdrop" type="ColorRect" parent="." unique_id=848177718]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 0.55)
 
-[node name="Panel" type="PanelContainer" parent="Backdrop"]
+[node name="Panel" type="PanelContainer" parent="Backdrop" unique_id=258515218]
 layout_mode = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Scroll" type="ScrollContainer" parent="Backdrop/Panel"]
+[node name="Scroll" type="ScrollContainer" parent="Backdrop/Panel" unique_id=541274933]
 layout_mode = 2
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="VBox" type="VBoxContainer" parent="Backdrop/Panel/Scroll"]
+[node name="VBox" type="VBoxContainer" parent="Backdrop/Panel/Scroll" unique_id=498703517]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Backdrop/Panel/Scroll/VBox"]
+[node name="Title" type="Label" parent="Backdrop/Panel/Scroll/VBox" unique_id=1328317974]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 24
@@ -49,45 +50,44 @@ text = "Enter your name"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="LineEdit" type="LineEdit" parent="Backdrop/Panel/Scroll/VBox"]
+[node name="LineEdit" type="LineEdit" parent="Backdrop/Panel/Scroll/VBox" unique_id=68289619]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 20
 placeholder_text = "Player"
 max_length = 20
-horizontal_alignment = 1
 
-[node name="Voice" type="CheckButton" parent="Backdrop/Panel/Scroll/VBox"]
+[node name="Voice" type="CheckButton" parent="Backdrop/Panel/Scroll/VBox" unique_id=102635219]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Voice chat"
 
-[node name="MicrophoneLabel" type="Label" parent="Backdrop/Panel/Scroll/VBox"]
+[node name="MicrophoneLabel" type="Label" parent="Backdrop/Panel/Scroll/VBox" unique_id=1242737982]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Microphone"
 
-[node name="Microphone" type="OptionButton" parent="Backdrop/Panel/Scroll/VBox"]
+[node name="Microphone" type="OptionButton" parent="Backdrop/Panel/Scroll/VBox" unique_id=330051654]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 clip_text = true
 fit_to_longest_item = false
 
-[node name="Actions" type="HBoxContainer" parent="Backdrop/Panel/Scroll/VBox"]
+[node name="Actions" type="HBoxContainer" parent="Backdrop/Panel/Scroll/VBox" unique_id=1431964789]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Confirm" type="Button" parent="Backdrop/Panel/Scroll/VBox/Actions"]
+[node name="Confirm" type="Button" parent="Backdrop/Panel/Scroll/VBox/Actions" unique_id=1460479672]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "Confirm"
 
-[node name="Cancel" type="Button" parent="Backdrop/Panel/Scroll/VBox/Actions"]
+[node name="Cancel" type="Button" parent="Backdrop/Panel/Scroll/VBox/Actions" unique_id=1270918147]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3

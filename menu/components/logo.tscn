@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c3ebw8t6xk4ve"]
+
+[ext_resource type="Shader" uid="uid://ccygno0drrv41" path="res://menu/components/logo_explosion.gdshader" id="burst"]
+[ext_resource type="AudioStream" uid="uid://crcfb3pkydl18" path="res://audio/logo_explosion.ogg" id="explosion_sound"]
+[ext_resource type="Shader" uid="uid://blht8o2kwgj37" path="res://menu/components/logo_part.gdshader" id="part"]
+[ext_resource type="Script" uid="uid://dj1ju4sisk55n" path="res://menu/components/logo.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://ciwwmbnhwftn0" path="res://img/svg/new_logo.svg" id="texture"]
+
+[sub_resource type="ShaderMaterial" id="WordmarkMaterial"]
+shader = ExtResource("part")
+shader_parameter/number_layer = false
+
+[sub_resource type="ShaderMaterial" id="NumberMaterial"]
+shader = ExtResource("part")
+shader_parameter/number_layer = true
+
+[sub_resource type="ShaderMaterial" id="ExplosionMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("burst")
+shader_parameter/progress = 0.0
+
+[node name="Logo" type="TextureRect" unique_id=368629880]
+custom_minimum_size = Vector2(0, 240)
+offset_right = 600.0
+offset_bottom = 600.0
+mouse_filter = 2
+texture = ExtResource("texture")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("script")
+
+[node name="Wordmark" type="TextureRect" parent="." unique_id=1606146147]
+visible = false
+material = SubResource("WordmarkMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("texture")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="TextureRect" parent="." unique_id=189742861]
+visible = false
+material = SubResource("NumberMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("texture")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Explosion" type="ColorRect" parent="." unique_id=578831388]
+visible = false
+material = SubResource("ExplosionMaterial")
+layout_mode = 0
+mouse_filter = 2
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="." unique_id=2012561123]
+stream = ExtResource("explosion_sound")
+volume_db = -6.0
+metadata/author = "Kenney"
+metadata/source = "https://kenney.nl/assets/sci-fi-sounds"
+metadata/source_file = "Audio/explosionCrunch_000.ogg"
+metadata/download = "https://raw.githubusercontent.com/manuel-palacio/brickstorm/main/public/audio/brick-break.ogg"
+metadata/license = "CC0 https://creativecommons.org/publicdomain/zero/1.0/"

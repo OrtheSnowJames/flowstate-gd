@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+
+[node name="Play" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="QuickPlay" parent="." instance=ExtResource("button") groups=["menu_play_quick_play"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Quick Play"
+
+[node name="JoinCode" parent="." instance=ExtResource("button") groups=["menu_play_join_code"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Join Code"
+
+[node name="SoloPlay" parent="." instance=ExtResource("button") groups=["menu_play_solo_play"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Solo Play"
+
+[node name="Localhost" parent="." instance=ExtResource("button") groups=["menu_play_localhost"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Connect to Localhost"
+
+[node name="CustomServer" parent="." instance=ExtResource("button") groups=["menu_play_custom_server"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Custom Server"
+
+[node name="Back" parent="." instance=ExtResource("button") groups=["menu_play_back"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Back"

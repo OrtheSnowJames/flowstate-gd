@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[node name="PlayerRow" type="Label"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "Player"

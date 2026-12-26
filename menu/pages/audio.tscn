@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://menu/components/stepper.tscn" id="stepper"]
+
+[node name="Audio" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Music" parent="." instance=ExtResource("button") groups=["menu_audio_music"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Music: On"
+
+[node name="MusicVolume" parent="." instance=ExtResource("stepper") groups=["menu_audio_music_volume"]]
+layout_mode = 2
+size_flags_horizontal = 4
+row_label = "Music Volume"
+
+[node name="VoiceVolume" parent="." instance=ExtResource("stepper") groups=["menu_audio_voice_volume"]]
+layout_mode = 2
+size_flags_horizontal = 4
+row_label = "Voice Chat Volume"
+
+[node name="Credits" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "Music Credits"
+
+[node name="Artist" type="LinkButton" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "LuckyEv_Real"
+uri = "https://www.youtube.com/@LuckyEv_Real"
+
+[node name="Back" parent="." instance=ExtResource("button") groups=["menu_audio_back"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Back"

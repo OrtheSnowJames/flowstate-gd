@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/dialogs/couch_panel.gd" id="script"]
+[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+[ext_resource type="PackedScene" path="res://menu/components/player_row.tscn" id="row"]
+
+[sub_resource type="StyleBoxFlat" id="InputStyle"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.12, 0.12, 0.15, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="CouchPanel" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.9)
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = -24.0
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Center" type="CenterContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="List" type="VBoxContainer" parent="Scroll/Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Scroll/Center/List"]
+layout_mode = 2
+text = "Couch Rooms"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Members" type="VBoxContainer" parent="Scroll/Center/List"]
+visible = false
+layout_mode = 2
+
+[node name="Member1" parent="Scroll/Center/List/Members" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Member2" parent="Scroll/Center/List/Members" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Member3" parent="Scroll/Center/List/Members" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Member4" parent="Scroll/Center/List/Members" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Microphone" type="CheckButton" parent="Scroll/Center/List"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Microphone"
+
+[node name="Invite" parent="Scroll/Center/List" instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Invite Friends"
+
+[node name="Leave" parent="Scroll/Center/List" instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Leave Room"
+
+[node name="Create" parent="Scroll/Center/List" instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Create Room"
+
+[node name="Join" type="VBoxContainer" parent="Scroll/Center/List"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Code" type="LineEdit" parent="Scroll/Center/List/Join"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+placeholder_text = "Room code"
+max_length = 6
+alignment = 1
+theme_override_styles/normal = SubResource("InputStyle")
+
+[node name="JoinRoom" parent="Scroll/Center/List/Join" instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Join Room"
+
+[node name="Message" type="Label" parent="Scroll/Center/List"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" parent="Scroll/Center/List" instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Back"

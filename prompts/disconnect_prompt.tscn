@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bxpe0uxdsgavb"]
 
 [ext_resource type="Script" path="res://prompts/disconnect_prompt.gd" id="1_prompt"]
-[ext_resource type="Script" path="res://menu/menu_screen.gd" id="2_menuscreen"]
+[ext_resource type="Script" uid="uid://gpkvi5vntabh" path="res://menu/menu_screen.gd" id="2_menuscreen"]
 [ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="3_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
@@ -15,14 +15,15 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
-[node name="DisconnectPrompt" type="Control"]
+[node name="DisconnectPrompt" type="Control" unique_id=141408698]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_prompt")
 
-[node name="Panel" type="PanelContainer" parent="."]
-anchors_preset = 8
+[node name="Panel" type="PanelContainer" parent="." unique_id=2095804348]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -35,11 +36,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1429905102]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Message" type="Label" parent="Panel/VBox"]
+[node name="Message" type="Label" parent="Panel/VBox" unique_id=1077953128]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 26
@@ -48,14 +49,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Voice" type="CheckButton" parent="Panel/VBox"]
+[node name="Voice" type="CheckButton" parent="Panel/VBox" unique_id=1085609631]
 visible = false
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Voice Chat"
 
-[node name="ButtonHost" type="Control" parent="Panel/VBox"]
+[node name="ButtonHost" type="Control" parent="Panel/VBox" unique_id=1643229820]
 custom_minimum_size = Vector2(0, 230)
 layout_mode = 2
 size_flags_vertical = 3

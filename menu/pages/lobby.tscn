@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+
+[node name="Lobby" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Start" parent="." instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Start"
+
+[node name="Players" parent="." instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "View Players"
+
+[node name="Rooms" parent="." instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Rooms"
+
+[node name="Leave" parent="." instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Leave"
+
+[node name="Starting" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "Starting..."

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://img/button without shadow.png" id="background"]
+[ext_resource type="Texture2D" path="res://img/arrow.png" id="arrow"]
+[ext_resource type="FontFile" path="res://IntroRust-Base.otf" id="font"]
+[ext_resource type="Script" path="res://menu/components/stepper.gd" id="script"]
+[ext_resource type="Script" path="res://menu/components/button_size_changer.gd" id="hover"]
+
+[sub_resource type="StyleBoxTexture" id="Background"]
+texture = ExtResource("background")
+texture_margin_left = 44.0
+texture_margin_right = 44.0
+content_margin_left = 24.0
+content_margin_right = 12.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[node name="Stepper" type="PanelContainer"]
+custom_minimum_size = Vector2(420, 100)
+theme_override_styles/panel = SubResource("Background")
+script = ExtResource("script")
+row_label = "Setting"
+amount_text = "0"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RowLabel" type="Label" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+text = "Setting"
+
+[node name="LeftArrow" type="TextureButton" parent="Row"]
+custom_minimum_size = Vector2(40, 50)
+layout_mode = 2
+size_flags_vertical = 4
+pivot_offset = Vector2(20, 25)
+flip_h = true
+texture_normal = ExtResource("arrow")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Hover" type="Node" parent="Row/LeftArrow"]
+script = ExtResource("hover")
+
+[node name="AmountLabel" type="Label" parent="Row"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "0"
+
+[node name="RightArrow" type="TextureButton" parent="Row"]
+custom_minimum_size = Vector2(40, 50)
+layout_mode = 2
+size_flags_vertical = 4
+pivot_offset = Vector2(20, 25)
+texture_normal = ExtResource("arrow")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Hover" type="Node" parent="Row/RightArrow"]
+script = ExtResource("hover")

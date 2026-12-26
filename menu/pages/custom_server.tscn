@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+
+[node name="CustomServer" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Join" parent="." instance=ExtResource("button") groups=["menu_custom_server_join"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Join"
+
+[node name="Host" parent="." instance=ExtResource("button") groups=["menu_custom_server_host"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Host"
+
+[node name="Back" parent="." instance=ExtResource("button") groups=["menu_custom_server_back"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Back"

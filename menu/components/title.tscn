@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/menu_title.gd" id="script"]
+[ext_resource type="FontFile" path="res://IntroRust-Base.otf" id="font"]
+
+[node name="Title" type="Control"]
+custom_minimum_size = Vector2(0, 108)
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="GlowWide" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.125, 0.58, 0.75, 1)
+theme_override_colors/font_outline_color = Color(1, 0.025, 0.015, 0.08)
+theme_override_constants/outline_size = 12
+text = "FLOWSTATE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="GlowClose" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.125, 0.58, 0.75, 1)
+theme_override_colors/font_outline_color = Color(1, 0.025, 0.015, 0.2)
+theme_override_constants/outline_size = 5
+text = "FLOWSTATE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Text" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.125, 0.58, 0.75, 1)
+theme_override_colors/font_outline_color = Color(1, 0.025, 0.015, 0.0)
+theme_override_constants/outline_size = 0
+text = "FLOWSTATE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

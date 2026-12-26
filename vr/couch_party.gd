@@ -258,7 +258,7 @@ func ready_for_match() -> bool:
 func open_panel() -> void:
 	if not available() or is_instance_valid(_panel):
 		return
-	_panel = load("res://vr/couch_panel.tscn").instantiate()
+	_panel = load("res://menu/dialogs/couch_panel.tscn").instantiate()
 	Transition.add_child(_panel)
 
 
