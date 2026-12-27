@@ -42,6 +42,11 @@ signal body_splashed(body: Node3D, power: float)
 # mass assumed for bodies without a mass property characterbody3d etc
 @export var default_mass := 70.0
 
+@export_group("Splash Visuals")
+# Optional scene with play_impact(duration_seconds); standalone Poolk keeps its particle fallback.
+@export var splash_scene: PackedScene
+@export_range(1, 10) var max_baked_splashes := 4
+
 @export_group("Height Queries")
 # enables get_height_at via async ish gpu readback costs 0 3 1 ms every readback_interval
 @export var enable_height_queries := false
@@ -54,6 +59,8 @@ const _OCEAN_SURFACE := preload("ocean_surface.gd")
 const MAX_IMPULSES := 16
 const MAX_SIM_STEPS := 8
 const SPLASH_POOL_SIZE := 10
+const _DEFAULT_BAKED_SPLASH_PATH := "res://water/baked_splash/baked_splash.tscn"
+const _BAKED_SPLASH_RADIUS := 3.5
 
 var _vp_a: SubViewport
 var _vp_b: SubViewport
@@ -72,6 +79,9 @@ var _pending: Array[Dictionary] = [] # impulses queued this frame
 var _tracked: Dictionary = {} # instance_id body state
 var _splash_pool: Array[GPUParticles3D] = []
 var _splash_idx := 0
+var _baked_splash_scene: PackedScene
+var _baked_splash_pool: Array[Node3D] = []
+var _baked_splash_idx := 0
 var _readback_img: Image
 var _readback_countdown := 0
 var _sim_accum := 0.0
@@ -226,6 +236,17 @@ func _build_detail_noise() -> void:
 
 
 func _build_splash_pool() -> void:
+	_baked_splash_scene = splash_scene
+	# Do not preload a Flowstate dependency: copying only Poolk remains supported.
+	if _baked_splash_scene == null and ResourceLoader.exists(_DEFAULT_BAKED_SPLASH_PATH, "PackedScene"):
+		_baked_splash_scene = load(_DEFAULT_BAKED_SPLASH_PATH) as PackedScene
+	if _baked_splash_scene == null:
+		_build_particle_splash_pool()
+
+
+func _build_particle_splash_pool() -> void:
+	if not _splash_pool.is_empty():
+		return
 	for i in SPLASH_POOL_SIZE:
 		var p := GPUParticles3D.new()
 		p.one_shot = true
@@ -439,8 +460,12 @@ func add_impulse(world_pos: Vector3, strength_m: float, radius_m: float,
 
 # cosmetic splash ripple at a point e g a bullet hit or a spell
 func splash_at(world_pos: Vector3, power: float, radius_m := 0.3) -> void:
-	add_impulse(world_pos, -clampf(sqrt(maxf(power, 0.0)) * 0.03, 0.02, 0.4), radius_m)
-	_spawn_splash(_surface_point(world_pos), power, radius_m)
+	if not world_pos.is_finite():
+		return
+	var safe_power := maxf(power, 0.0) if is_finite(power) else 0.0
+	var safe_radius := maxf(radius_m, 0.02) if is_finite(radius_m) else 0.3
+	add_impulse(world_pos, -clampf(sqrt(safe_power) * 0.03, 0.02, 0.4), safe_radius)
+	_spawn_splash(_surface_point(world_pos), safe_power, safe_radius)
 
 
 # wave height above the rest surface in metres requires enable_height_queries true otherwise returns 0
@@ -464,6 +489,11 @@ func _surface_point(world_pos: Vector3) -> Vector3:
 
 # splash particles amount size and speed scale with momentum mass speed
 func _spawn_splash(pos: Vector3, momentum: float, radius: float) -> void:
+	if not pos.is_finite():
+		return
+	if _baked_splash_scene != null and _spawn_baked_splash(pos, momentum, radius):
+		return
+	_build_particle_splash_pool()
 	var p := _splash_pool[_splash_idx]
 	_splash_idx = (_splash_idx + 1) % _splash_pool.size()
 	var t := clampf(momentum / 300.0, 0.0, 1.0) # 0 pebble 1 anvil at speed
@@ -477,6 +507,39 @@ func _spawn_splash(pos: Vector3, momentum: float, radius: float) -> void:
 	p.lifetime = lerpf(0.55, 1.1, t)
 	p.global_position = pos
 	p.restart()
+
+
+func _spawn_baked_splash(pos: Vector3, momentum: float, radius: float) -> bool:
+	var effect: Node3D
+	for candidate in _baked_splash_pool:
+		if not candidate.visible:
+			effect = candidate
+			break
+	if effect == null and _baked_splash_pool.size() < clampi(max_baked_splashes, 1, 10):
+		var instance := _baked_splash_scene.instantiate()
+		if not instance is Node3D or not instance.has_method("play_impact"):
+			instance.free()
+			_baked_splash_scene = null
+			push_warning("Splash scene needs a Node3D root with play_impact(duration_seconds); using particles.")
+			return false
+		effect = instance as Node3D
+		effect.set("autoplay", false)
+		effect.set("hide_on_finish", true)
+		add_child(effect)
+		_baked_splash_pool.append(effect)
+		if effect.has_signal("finished"):
+			effect.connect("finished", effect.hide)
+	if effect == null:
+		effect = _baked_splash_pool[_baked_splash_idx]
+		_baked_splash_idx = (_baked_splash_idx + 1) % _baked_splash_pool.size()
+	var power := maxf(momentum, 0.0) if is_finite(momentum) else 0.0
+	var safe_radius := maxf(radius, 0.02) if is_finite(radius) else 0.3
+	var strength := clampf(power / 300.0, 0.0, 1.0)
+	var width := clampf((safe_radius + 0.35 + 1.25 * strength) / _BAKED_SPLASH_RADIUS, 0.08, 1.2)
+	var height := lerpf(0.25, 1.0, strength) * clampf(sqrt(safe_radius / 0.3), 0.6, 1.4)
+	effect.global_transform = Transform3D(Basis.from_scale(Vector3(width, height, width)), pos)
+	effect.call("play_impact", lerpf(0.6, 0.95, strength))
+	return true
 
 
 # body helpers robust across body types

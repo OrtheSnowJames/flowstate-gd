@@ -66,7 +66,7 @@ Positions passed to these methods are world positions.
 # add a ripple at an impact
 water.add_impulse(hit_position, 0.3, 0.6)
 
-# add a ripple and spray particles
+# add a ripple and a splash visual
 water.splash_at(hit_position, 80.0, 0.3)
 
 # listen for body entry splashes
@@ -74,7 +74,15 @@ water.body_splashed.connect(func(body, power):
     print(body.name, " splash power ", power))
 ```
 
-In ocean mode, `add_impulse` adds a shader ripple. Its strength, radius, direction, dipole, and elongation arguments do not shape that ripple. Those controls apply to the simulated surface. `splash_at` still uses its power and radius for particles.
+In ocean mode, `add_impulse` adds a shader ripple. Its strength, radius, direction, dipole, and elongation arguments do not shape that ripple. Those controls apply to the simulated surface. `splash_at` uses its power and radius to scale the splash visual in both modes.
+
+### Baked crown animation
+
+When `res://water/baked_splash/baked_splash.tscn` is present, Poolk uses that recorded crown and airborne spray for `splash_at` and body splashes. It starts at the impact portion of the clip, skipping the setup drop, and keeps the effect's origin on the water surface. Power controls height and playback duration; radius and power control its footprint. Ripples and the `body_splashed` signal retain their existing behavior.
+
+Up to four baked effects are reused per water instance by default. **Splash Visuals > Max Baked Splashes** sets the cap before the water is initialized; an additional simultaneous hit restarts an existing effect rather than allocating another one. **Splash Scene** optionally selects a different Node3D scene with `autoplay`, `hide_on_finish`, `play_impact(duration_seconds)`, and a `finished` signal.
+
+The animation is optional. Copying only `poolk` into another project still works and uses the original pooled spray particles. To bring the baked effect too, copy `water/baked_splash` to the same path, or assign its scene through **Splash Scene**. Poolk does not preload or require any Flowstate gameplay script.
 
 ## Optional wave simulation
 

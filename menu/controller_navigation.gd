@@ -16,6 +16,15 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
+		var focused := get_viewport().gui_get_focus_owner()
+		if focused is Slider and focused.editable and focused in _controls():
+			# Let the slider's native GUI input adjust its value without moving focus.
+			_direction = 0
+			_pad_direction = 0
+			_stick_direction = 0
+			_repeat = 0.0
+			return
 	if event is InputEventJoypadButton and event.button_index == JOY_BUTTON_A:
 		if not event.pressed:
 			if _accept_held:
@@ -104,8 +113,8 @@ func _collect(node: Node, result: Array[Control]) -> void:
 	if node is Control:
 		if not node.is_visible_in_tree() or node.modulate.a < 0.1:
 			return
-		if node.focus_mode == Control.FOCUS_ALL and (node is BaseButton or node is LineEdit):
-			if not node is BaseButton or not node.disabled:
+		if node.focus_mode == Control.FOCUS_ALL and (node is BaseButton or node is LineEdit or node is Slider):
+			if (not node is BaseButton or not node.disabled) and (not node is Slider or node.editable):
 				result.append(node)
 	for child in node.get_children():
 		_collect(child, result)

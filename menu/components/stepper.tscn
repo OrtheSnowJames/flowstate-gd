@@ -1,71 +1,93 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b1vhmuifpaxcq"]
 
-[ext_resource type="Texture2D" path="res://img/button without shadow.png" id="background"]
-[ext_resource type="Texture2D" path="res://img/arrow.png" id="arrow"]
-[ext_resource type="FontFile" path="res://IntroRust-Base.otf" id="font"]
-[ext_resource type="Script" path="res://menu/components/stepper.gd" id="script"]
-[ext_resource type="Script" path="res://menu/components/button_size_changer.gd" id="hover"]
+[ext_resource type="Script" uid="uid://bax8ig6s7lsi3" path="res://menu/components/custom_slider.gd" id="1_pulsr"]
+[ext_resource type="Texture2D" uid="uid://bmoyjc4ceyloy" path="res://img/svg/button.svg" id="2_0egt3"]
+[ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="font"]
 
-[sub_resource type="StyleBoxTexture" id="Background"]
-texture = ExtResource("background")
-texture_margin_left = 44.0
-texture_margin_right = 44.0
-content_margin_left = 24.0
-content_margin_right = 12.0
-content_margin_top = 16.0
-content_margin_bottom = 16.0
+[sub_resource type="Shader" id="Shader_qcdyl"]
+code = "shader_type canvas_item;
 
-[node name="Stepper" type="PanelContainer"]
+// Exposes a color picker in the Inspector
+uniform vec4 tint_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float white_tolerance : hint_range(0.0, 0.2) = 0.01;
+
+void fragment() {
+	float dist_from_white = distance(COLOR.rgb, vec3(1.0));
+	if (dist_from_white > white_tolerance) {
+		vec4 pixel = texture(TEXTURE, UV);
+
+	    if (pixel.a > 0.0) {
+			float brightness = max(pixel.r, max(pixel.g, pixel.b));
+
+			bool is_black = brightness < 0.2;
+
+			bool is_grey = (
+			    abs(pixel.r - pixel.g) < 0.03 &&
+			    abs(pixel.g - pixel.b) < 0.03
+			);
+
+			if (!is_grey && !is_black) {
+				COLOR = tint_color;
+			}
+	    } 
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5cww1"]
+shader = SubResource("Shader_qcdyl")
+shader_parameter/tint_color = Color(0.41041368, 0.32272717, 0.34697178, 1)
+shader_parameter/white_tolerance = 0.01
+
+[node name="Stepper" type="Control" unique_id=292357754]
 custom_minimum_size = Vector2(420, 100)
-theme_override_styles/panel = SubResource("Background")
-script = ExtResource("script")
-row_label = "Setting"
-amount_text = "0"
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_right = 421.0
+offset_bottom = 100.0
+script = ExtResource("1_pulsr")
 
-[node name="Row" type="HBoxContainer" parent="."]
-layout_mode = 2
-theme_override_constants/separation = 8
+[node name="Button" type="Sprite2D" parent="." unique_id=1950569785]
+material = SubResource("ShaderMaterial_5cww1")
+position = Vector2(196, 14)
+scale = Vector2(-0.6268902, 0.2245034)
+texture = ExtResource("2_0egt3")
 
-[node name="RowLabel" type="Label" parent="Row"]
-layout_mode = 2
+[node name="Row" type="Control" parent="." unique_id=1065398147]
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 408.0
+offset_bottom = 84.0
+
+[node name="RowLabel" type="Label" parent="Row" unique_id=547873874]
+layout_mode = 0
+offset_left = 51.0
+offset_top = -19.0
+offset_right = 231.0
+offset_bottom = 8.0
 size_flags_horizontal = 3
-mouse_filter = 2
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
 text = "Setting"
+vertical_alignment = 1
 
-[node name="LeftArrow" type="TextureButton" parent="Row"]
-custom_minimum_size = Vector2(40, 50)
-layout_mode = 2
-size_flags_vertical = 4
-pivot_offset = Vector2(20, 25)
-flip_h = true
-texture_normal = ExtResource("arrow")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Hover" type="Node" parent="Row/LeftArrow"]
-script = ExtResource("hover")
-
-[node name="AmountLabel" type="Label" parent="Row"]
+[node name="AmountLabel" type="Label" parent="Row" unique_id=1648030055]
 custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-mouse_filter = 2
+layout_mode = 0
+offset_left = 189.0
+offset_right = 289.0
+offset_bottom = 27.0
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 22
+text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
-text = "0"
 
-[node name="RightArrow" type="TextureButton" parent="Row"]
-custom_minimum_size = Vector2(40, 50)
-layout_mode = 2
-size_flags_vertical = 4
-pivot_offset = Vector2(20, 25)
-texture_normal = ExtResource("arrow")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Hover" type="Node" parent="Row/RightArrow"]
-script = ExtResource("hover")
+[node name="HSlider" type="HSlider" parent="." unique_id=1643920624]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 40.0
+offset_right = 464.0
+offset_bottom = 56.0
+scale = Vector2(0.6399991, 1)

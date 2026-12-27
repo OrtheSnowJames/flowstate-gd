@@ -32,12 +32,12 @@ func _ready() -> void:
 	_bind_button("menu_settings_back", _show_root)
 	_bind_button("menu_audio_music", _toggle_music)
 	_bind_button("menu_audio_back", _show_settings)
-	_bind_stepper("menu_settings_frame_limit", _change_frame_limit.bind(-1), _change_frame_limit.bind(1))
-	_bind_stepper("menu_settings_camera_height", _dec_camera_height, _inc_camera_height)
-	_bind_stepper("menu_settings_camera_angle", _dec_camera_angle, _inc_camera_angle)
-	_bind_stepper("menu_settings_turn_speed", _dec_turn_speed, _inc_turn_speed)
-	_bind_stepper("menu_audio_music_volume", _change_audio_volume.bind("music_volume", -10), _change_audio_volume.bind("music_volume", 10))
-	_bind_stepper("menu_audio_voice_volume", _change_audio_volume.bind("voice_volume", -10), _change_audio_volume.bind("voice_volume", 10))
+	_bind_slider("menu_settings_frame_limit", 0, _frame_limit_options().size() - 1, 1, _set_frame_limit)
+	_bind_slider("menu_settings_camera_height", _CAMERA_HEIGHT_MIN, _CAMERA_HEIGHT_MAX, _CAMERA_HEIGHT_STEP, _set_camera_height)
+	_bind_slider("menu_settings_camera_angle", _CAMERA_ANGLE_MIN, _CAMERA_ANGLE_MAX, _CAMERA_ANGLE_STEP, _set_camera_angle)
+	_bind_slider("menu_settings_turn_speed", _TURN_SPEED_MIN, _TURN_SPEED_MAX, _TURN_SPEED_STEP, _set_turn_speed)
+	_bind_slider("menu_audio_music_volume", 0, 100, 1, _set_audio_volume.bind("music_volume"))
+	_bind_slider("menu_audio_voice_volume", 0, 100, 1, _set_audio_volume.bind("voice_volume"))
 	_bind_button("menu_guest_rooms", CouchParty.open_panel)
 	VR.mode_changed.connect(func():
 		if _menu_screen.current_page == "Root":
@@ -66,11 +66,18 @@ func _bind_button(group: StringName, callback: Callable) -> void:
 		button.pressed.connect(callback)
 
 
-func _bind_stepper(group: StringName, decrease: Callable, increase: Callable) -> void:
-	var stepper := _menu_control(group)
-	if stepper:
-		stepper.left_pressed.connect(func(): stepper.amount_text = decrease.call())
-		stepper.right_pressed.connect(func(): stepper.amount_text = increase.call())
+func _bind_slider(group: StringName, minimum: float, maximum: float, increment: float, changed: Callable) -> void:
+	var slider := _menu_control(group)
+	if slider:
+		slider.set_min_max_step(minimum, maximum, increment)
+		slider.bind_to_change(func(value: float) -> void: slider.amount_text = changed.call(value))
+
+
+func _sync_slider(group: StringName, value: float, text: String) -> void:
+	var slider := _menu_control(group)
+	if slider:
+		slider.set_value_no_signal(value)
+		slider.amount_text = text
 
 
 func _refresh_couch_guest() -> void:
@@ -108,10 +115,21 @@ func _show_custom_server() -> void:
 
 
 func _toggle_vr() -> void:
+	if Transition.has_node("OpenXRPrompt"):
+		return
+
 	if not VR.start():
-		await Transition.show_status("OpenXR unavailable. Launch with --xr-mode on and your VR runtime running.")
-		await get_tree().create_timer(2.0).timeout
-		await Transition.hide_status()
+		var prompt = preload("res://menu/dialogs/disconnect_prompt.tscn").instantiate()
+		prompt.name = "OpenXRPrompt"
+		Transition.add_child(prompt)
+		Transition.blur_in()
+		await prompt.open(
+			"OpenXR unavailable.\nStart your VR runtime and launch with --xr-mode on",
+			"OK",
+			""
+		)
+		Transition.blur_out()
+
 	_show_root()
 
 
@@ -146,10 +164,14 @@ func _open_code_prompt() -> void:
 
 func _show_settings() -> void:
 	_set_control("menu_settings_prompts", "button_text", "Gameplay Prompts: %s" % ("On" if Settings.show_movement_prompts else "Off"))
-	_set_control("menu_settings_frame_limit", "amount_text", _frame_limit_text())
-	_set_control("menu_settings_camera_height", "amount_text", "%.1fm" % Settings.camera_hover_height)
-	_set_control("menu_settings_camera_angle", "amount_text", "%d°" % int(Settings.camera_pitch_deg))
-	_set_control("menu_settings_turn_speed", "amount_text", "%.1f" % Settings.turn_speed)
+	var limits := _frame_limit_options()
+	var frame_slider := _menu_control("menu_settings_frame_limit")
+	if frame_slider:
+		frame_slider.set_min_max_step(0, limits.size() - 1, 1)
+	_sync_slider("menu_settings_frame_limit", maxi(limits.find(Settings.effective_frame_limit()), 0), _frame_limit_text())
+	_sync_slider("menu_settings_camera_height", Settings.camera_hover_height, "%.1fm" % Settings.camera_hover_height)
+	_sync_slider("menu_settings_camera_angle", Settings.camera_pitch_deg, "%d°" % int(Settings.camera_pitch_deg))
+	_sync_slider("menu_settings_turn_speed", Settings.turn_speed, "%.1f" % Settings.turn_speed)
 	_set_control("menu_settings_exponential", "button_text", "Exponential Sensitivity: %s" % ("On" if Settings.exponential_turn_sensitivity else "Off"))
 	_menu_screen.show_page("Settings")
 
@@ -165,10 +187,15 @@ func _frame_limit_text() -> String:
 	return "%d FPS" % limit if limit > 0 else "Unlimited"
 
 
-func _change_frame_limit(direction: int) -> String:
-	var limits: Array = [30, 40, 60] if VR.quest_standalone else Settings.FRAME_LIMITS
-	var index := limits.find(Settings.effective_frame_limit())
-	Settings.frame_limit = limits[posmod(index + direction, limits.size())]
+func _frame_limit_options() -> Array:
+	if VR.quest_standalone:
+		return Settings.FRAME_LIMITS.filter(func(limit: int) -> bool: return limit > 0 and limit <= 60)
+	return Settings.FRAME_LIMITS
+
+
+func _set_frame_limit(value: float) -> String:
+	var limits := _frame_limit_options()
+	Settings.frame_limit = limits[clampi(roundi(value), 0, limits.size() - 1)]
 	Settings.save_settings()
 	return _frame_limit_text()
 
@@ -192,58 +219,34 @@ func _on_name_canceled() -> void:
 	pass
 
 
-# settings rows the three numeric ones are the_stepper tscn rows left arrow right arrow
+# Slider bounds match the settings limits, with fine adjustment for dragging.
 const _CAMERA_HEIGHT_MIN := 1.0
 const _CAMERA_HEIGHT_MAX := 6.0
-const _CAMERA_HEIGHT_STEP := 0.5
+const _CAMERA_HEIGHT_STEP := 0.1
 
 const _CAMERA_ANGLE_MIN := -70.0
 const _CAMERA_ANGLE_MAX := -10.0
-const _CAMERA_ANGLE_STEP := 5.0
+const _CAMERA_ANGLE_STEP := 1.0
 
 const _TURN_SPEED_MIN := 0.5
 const _TURN_SPEED_MAX := 6.0
-const _TURN_SPEED_STEP := 0.5
+const _TURN_SPEED_STEP := 0.1
 
 
-func _dec_camera_height() -> String:
-	Settings.camera_hover_height = _step_clamped(
-		Settings.camera_hover_height, -_CAMERA_HEIGHT_STEP, _CAMERA_HEIGHT_MIN, _CAMERA_HEIGHT_MAX)
+func _set_camera_height(value: float) -> String:
+	Settings.camera_hover_height = clampf(value, _CAMERA_HEIGHT_MIN, _CAMERA_HEIGHT_MAX)
 	Settings.save_settings()
 	return "%.1fm" % Settings.camera_hover_height
 
 
-func _inc_camera_height() -> String:
-	Settings.camera_hover_height = _step_clamped(
-		Settings.camera_hover_height, _CAMERA_HEIGHT_STEP, _CAMERA_HEIGHT_MIN, _CAMERA_HEIGHT_MAX)
-	Settings.save_settings()
-	return "%.1fm" % Settings.camera_hover_height
-
-
-func _dec_camera_angle() -> String:
-	Settings.camera_pitch_deg = _step_clamped(
-		Settings.camera_pitch_deg, -_CAMERA_ANGLE_STEP, _CAMERA_ANGLE_MIN, _CAMERA_ANGLE_MAX)
+func _set_camera_angle(value: float) -> String:
+	Settings.camera_pitch_deg = clampf(value, _CAMERA_ANGLE_MIN, _CAMERA_ANGLE_MAX)
 	Settings.save_settings()
 	return "%d°" % int(Settings.camera_pitch_deg)
 
 
-func _inc_camera_angle() -> String:
-	Settings.camera_pitch_deg = _step_clamped(
-		Settings.camera_pitch_deg, _CAMERA_ANGLE_STEP, _CAMERA_ANGLE_MIN, _CAMERA_ANGLE_MAX)
-	Settings.save_settings()
-	return "%d°" % int(Settings.camera_pitch_deg)
-
-
-func _dec_turn_speed() -> String:
-	Settings.turn_speed = _step_clamped(
-		Settings.turn_speed, -_TURN_SPEED_STEP, _TURN_SPEED_MIN, _TURN_SPEED_MAX)
-	Settings.save_settings()
-	return "%.1f" % Settings.turn_speed
-
-
-func _inc_turn_speed() -> String:
-	Settings.turn_speed = _step_clamped(
-		Settings.turn_speed, _TURN_SPEED_STEP, _TURN_SPEED_MIN, _TURN_SPEED_MAX)
+func _set_turn_speed(value: float) -> String:
+	Settings.turn_speed = clampf(value, _TURN_SPEED_MIN, _TURN_SPEED_MAX)
 	Settings.save_settings()
 	return "%.1f" % Settings.turn_speed
 
@@ -252,11 +255,6 @@ func _toggle_exponential_sensitivity() -> void:
 	Settings.exponential_turn_sensitivity = not Settings.exponential_turn_sensitivity
 	Settings.save_settings()
 	_show_settings()
-
-
-# steps value by step positive for the right arrow negative for the left arrow
-func _step_clamped(value: float, step: float, lo: float, hi: float) -> float:
-	return clampf(value + step, lo, hi)
 
 
 # play
@@ -270,8 +268,8 @@ func _on_connect_localhost() -> void:
 
 func _show_audio_settings() -> void:
 	_set_control("menu_audio_music", "button_text", "Music: %s" % ("On" if Settings.music_enabled else "Off"))
-	_set_control("menu_audio_music_volume", "amount_text", "%d%%" % Settings.music_volume)
-	_set_control("menu_audio_voice_volume", "amount_text", "%d%%" % Settings.voice_volume)
+	_sync_slider("menu_audio_music_volume", Settings.music_volume, "%d%%" % Settings.music_volume)
+	_sync_slider("menu_audio_voice_volume", Settings.voice_volume, "%d%%" % Settings.voice_volume)
 	_menu_screen.show_page("Audio")
 
 
@@ -281,8 +279,8 @@ func _toggle_music() -> void:
 	_show_audio_settings()
 
 
-func _change_audio_volume(setting: String, amount: int) -> String:
-	var value := clampi(int(Settings.get(setting)) + amount, 0, 100)
-	Settings.set(setting, value)
+func _set_audio_volume(value: float, setting: String) -> String:
+	var volume := clampi(roundi(value), 0, 100)
+	Settings.set(setting, volume)
 	Settings.save_settings()
-	return "%d%%" % value
+	return "%d%%" % volume

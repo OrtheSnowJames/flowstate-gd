@@ -97,6 +97,8 @@ static func _gui_change(player) -> void:
 		return
 	player.gui.get_node("stamina_bar").value = player.stamina
 	player.gui.get_node("momentum_bar").value = player.momentum
+	if player.gui.has_method("update_cooldowns"):
+		player.gui.update_cooldowns(player)
 
 
 static func _update_camera_pitch(player) -> void:

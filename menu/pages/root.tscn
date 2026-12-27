@@ -7,14 +7,30 @@
 [ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="7_k7lkv"]
 [ext_resource type="Texture2D" uid="uid://bksqpagea53qd" path="res://img/arrow.png" id="7_stokx"]
 [ext_resource type="Texture2D" uid="uid://cuvgdnr8ai4sv" path="res://img/svg/waves.svg" id="8_mxmrv"]
+[ext_resource type="Texture2D" uid="uid://t1h42mirs3in" path="res://img/svg/settings_gear.svg" id="11_pjwr2"]
+[ext_resource type="Texture2D" uid="uid://8av55g34pxrr" path="res://img/svg/vr_icon.svg" id="12_r31op"]
+[ext_resource type="Texture2D" uid="uid://dnqvvjd4bkhxx" path="res://img/svg/x.svg" id="13_mhjpd"]
 [ext_resource type="PackedScene" uid="uid://uarc1b4ao3bs" path="res://menu/components/button.tscn" id="button"]
 [ext_resource type="PackedScene" uid="uid://c3ebw8t6xk4ve" path="res://menu/components/logo.tscn" id="logo"]
 [ext_resource type="Script" uid="uid://cywa7hwk78635" path="res://menu/components/texture_button_content.gd" id="play_content"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bjnqp"]
+resource_local_to_scene = true
 shader = ExtResource("2_qfsn1")
-shader_parameter/tint_color = Color(0.83360165, 0.9222385, 0.66689664, 1)
-shader_parameter/white_tolerance = 0.01
+shader_parameter/tint_color = Color(0.5279025, 0.67989206, 0.57405025, 1)
+shader_parameter/white_tolerance = 0.010000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pjwr2"]
+resource_local_to_scene = true
+shader = ExtResource("2_qfsn1")
+shader_parameter/tint_color = Color(0.7882751, 0.45187914, 0.7402138, 1)
+shader_parameter/white_tolerance = 0.010000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mhjpd"]
+resource_local_to_scene = true
+shader = ExtResource("2_qfsn1")
+shader_parameter/tint_color = Color(0.47875333, 0.575749, 0.87033194, 1)
+shader_parameter/white_tolerance = 0.010000000475
 
 [node name="Root" type="Control" unique_id=1216705950]
 layout_mode = 3
@@ -38,15 +54,6 @@ offset_left = 840.0
 offset_right = 1160.0
 offset_bottom = 968.0
 
-[node name="Settings" parent="VBoxContainer" unique_id=675500730 groups=["menu_root_settings"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = -137.0
-offset_top = 4.0
-offset_right = 183.0
-offset_bottom = 104.0
-size_flags_horizontal = 4
-button_text = "Settings"
-
 [node name="Rooms" parent="VBoxContainer" unique_id=1407913225 groups=["menu_root_rooms"] instance=ExtResource("button")]
 layout_mode = 0
 offset_left = -137.0
@@ -55,15 +62,6 @@ offset_right = 183.0
 offset_bottom = 207.0
 size_flags_horizontal = 4
 button_text = "Rooms"
-
-[node name="EnterVR" parent="VBoxContainer" unique_id=528329102 groups=["menu_root_enter_vr"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = -137.0
-offset_top = 211.0
-offset_right = 183.0
-offset_bottom = 311.0
-size_flags_horizontal = 4
-button_text = "Enter VR"
 
 [node name="RealVR" parent="VBoxContainer" unique_id=58448996 groups=["menu_root_real_vr"] instance=ExtResource("button")]
 layout_mode = 0
@@ -83,22 +81,13 @@ offset_bottom = 519.0
 size_flags_horizontal = 4
 button_text = "Exit VR"
 
-[node name="Quit" parent="VBoxContainer" unique_id=196035664 groups=["menu_root_quit"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = -137.0
-offset_top = 523.0
-offset_right = 183.0
-offset_bottom = 623.0
-size_flags_horizontal = 4
-button_text = "Quit"
-
-[node name="TextureButton" type="TextureButton" parent="." unique_id=963261832 groups=["menu_root_play"]]
+[node name="Play" type="TextureButton" parent="." unique_id=963261832 groups=["menu_root_play"]]
 material = SubResource("ShaderMaterial_bjnqp")
 layout_mode = 0
-offset_left = 23.000002
-offset_top = 118.99999
-offset_right = 817.0
-offset_bottom = 1242.0
+offset_left = -12.0
+offset_top = 140.0
+offset_right = 782.0
+offset_bottom = 1263.0
 scale = Vector2(0.50109476, 0.55649716)
 texture_normal = ExtResource("6_k7lkv")
 texture_pressed = ExtResource("5_stokx")
@@ -107,7 +96,7 @@ script = ExtResource("play_content")
 hover_offset = Vector2(-0.023380425, 0.016428586)
 pressed_offset = Vector2(-0.029112095, 0.03809879)
 
-[node name="Content" type="Control" parent="TextureButton" unique_id=1933372177]
+[node name="Content" type="Control" parent="Play" unique_id=1933372177]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,17 +105,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="WaveClip" type="Polygon2D" parent="TextureButton/Content" unique_id=416402261]
+[node name="WaveClip" type="Polygon2D" parent="Play/Content" unique_id=416402261]
 clip_children = 1
+position = Vector2(0, -1.7969408)
 antialiased = true
 polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
 
-[node name="Waves" type="Sprite2D" parent="TextureButton/Content/WaveClip" unique_id=345166730]
+[node name="Waves" type="Sprite2D" parent="Play/Content/WaveClip" unique_id=345166730]
 position = Vector2(393.1392, 659.4823)
 scale = Vector2(0.756821, 0.5463572)
 texture = ExtResource("8_mxmrv")
 
-[node name="Label" type="Label" parent="TextureButton/Content" unique_id=1266416028]
+[node name="Label" type="Label" parent="Play/Content" unique_id=1266416028]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -145,7 +135,199 @@ theme_override_fonts/font = ExtResource("7_k7lkv")
 theme_override_font_sizes/font_size = 26
 text = "Play"
 
-[node name="Arrow" type="TextureRect" parent="TextureButton/Content" unique_id=1965513664]
+[node name="Arrow" type="TextureRect" parent="Play/Content" unique_id=1965513664]
+layout_mode = 0
+offset_left = 155.65916
+offset_top = 486.97467
+offset_right = 255.65918
+offset_bottom = 586.9747
+scale = Vector2(1.3227273, 1.295345)
+mouse_filter = 2
+texture = ExtResource("7_stokx")
+
+[node name="Settings" type="TextureButton" parent="." unique_id=2126196651 groups=["menu_root_settings"]]
+material = SubResource("ShaderMaterial_pjwr2")
+layout_mode = 0
+offset_left = 372.0
+offset_top = 243.0
+offset_right = 1166.0
+offset_bottom = 1366.0
+scale = Vector2(0.4, 0.444)
+texture_normal = ExtResource("6_k7lkv")
+texture_pressed = ExtResource("5_stokx")
+texture_hover = ExtResource("4_ysvcq")
+script = ExtResource("play_content")
+hover_offset = Vector2(-0.023380425, 0.016428586)
+pressed_offset = Vector2(-0.029112095, 0.03809879)
+
+[node name="Content" type="Control" parent="Settings" unique_id=539587253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.3709675e-05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WaveClip" type="Polygon2D" parent="Settings/Content" unique_id=877182874]
+clip_children = 1
+antialiased = true
+polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
+
+[node name="SettingsGear" type="Sprite2D" parent="Settings/Content/WaveClip" unique_id=816454223]
+position = Vector2(600.6848, 573.22845)
+scale = Vector2(0.2993446, 0.2695432)
+texture = ExtResource("11_pjwr2")
+
+[node name="Label" type="Label" parent="Settings/Content" unique_id=526536748]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -117.611725
+offset_top = -17.022827
+offset_right = 10.388275
+offset_bottom = 14.977173
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3252695, 2.3252695)
+pivot_offset = Vector2(68.5, -37)
+theme_override_fonts/font = ExtResource("7_k7lkv")
+theme_override_font_sizes/font_size = 26
+text = "Settings"
+
+[node name="Arrow" type="TextureRect" parent="Settings/Content" unique_id=501198590]
+layout_mode = 0
+offset_left = 155.65916
+offset_top = 486.97467
+offset_right = 255.65918
+offset_bottom = 586.9747
+scale = Vector2(1.3227273, 1.295345)
+mouse_filter = 2
+texture = ExtResource("7_stokx")
+
+[node name="VR" type="TextureButton" parent="." unique_id=2005491091 groups=["menu_root_enter_vr"]]
+material = SubResource("ShaderMaterial_mhjpd")
+layout_mode = 0
+offset_left = 666.0
+offset_top = -213.99998
+offset_right = 1460.0
+offset_bottom = 909.0
+scale = Vector2(0.50109476, 0.55649716)
+texture_normal = ExtResource("6_k7lkv")
+texture_pressed = ExtResource("5_stokx")
+texture_hover = ExtResource("4_ysvcq")
+script = ExtResource("play_content")
+hover_offset = Vector2(-0.023380425, 0.016428586)
+pressed_offset = Vector2(-0.029112095, 0.03809879)
+
+[node name="Content" type="Control" parent="VR" unique_id=990664583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.3709675e-05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WaveClip" type="Polygon2D" parent="VR/Content" unique_id=715044553]
+clip_children = 1
+antialiased = true
+polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
+
+[node name="VrIcon" type="Sprite2D" parent="VR/Content/WaveClip" unique_id=2018442637]
+position = Vector2(562.7678, 673.85785)
+scale = Vector2(0.7982523, 0.72057873)
+texture = ExtResource("12_r31op")
+
+[node name="Label" type="Label" parent="VR/Content" unique_id=140734598 groups=["menu_root_enter_vr"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -117.611725
+offset_top = -13.429016
+offset_right = 10.388275
+offset_bottom = 18.570984
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3252695, 2.3252695)
+pivot_offset = Vector2(68.5, -37)
+theme_override_fonts/font = ExtResource("7_k7lkv")
+theme_override_font_sizes/font_size = 26
+text = "VR"
+
+[node name="Arrow" type="TextureRect" parent="VR/Content" unique_id=789000362]
+layout_mode = 0
+offset_left = 155.65916
+offset_top = 486.97467
+offset_right = 255.65918
+offset_bottom = 586.9747
+scale = Vector2(1.3227273, 1.295345)
+mouse_filter = 2
+texture = ExtResource("7_stokx")
+
+[node name="Quit" type="TextureButton" parent="." unique_id=1265026506 groups=["menu_root_quit"]]
+material = SubResource("ShaderMaterial_mhjpd")
+layout_mode = 0
+offset_left = 661.0
+offset_top = 48.000004
+offset_right = 1455.0
+offset_bottom = 1171.0
+scale = Vector2(0.50109476, 0.55649716)
+texture_normal = ExtResource("6_k7lkv")
+texture_pressed = ExtResource("5_stokx")
+texture_hover = ExtResource("4_ysvcq")
+script = ExtResource("play_content")
+hover_offset = Vector2(-0.023380425, 0.016428586)
+pressed_offset = Vector2(-0.029112095, 0.03809879)
+
+[node name="Content" type="Control" parent="Quit" unique_id=457369578]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.3709675e-05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WaveClip" type="Polygon2D" parent="Quit/Content" unique_id=669807632]
+clip_children = 1
+antialiased = true
+polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
+
+[node name="X" type="Sprite2D" parent="Quit/Content/WaveClip" unique_id=563157480]
+position = Vector2(490.9251, 637.9188)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_mhjpd")
+
+[node name="Label" type="Label" parent="Quit/Content" unique_id=1745872659 groups=["menu_root_quit"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -117.611725
+offset_top = -13.429016
+offset_right = 10.388275
+offset_bottom = 18.570984
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3252695, 2.3252695)
+pivot_offset = Vector2(68.5, -37)
+theme_override_fonts/font = ExtResource("7_k7lkv")
+theme_override_font_sizes/font_size = 26
+text = "Quit"
+
+[node name="Arrow" type="TextureRect" parent="Quit/Content" unique_id=1304822224]
 layout_mode = 0
 offset_left = 155.65916
 offset_top = 486.97467

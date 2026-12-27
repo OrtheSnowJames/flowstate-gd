@@ -46,6 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://cvx8naffem0ew" path="res://img/svg/moves/water_counter.svg" id="43_06vkc"]
 [ext_resource type="Texture2D" uid="uid://cylh80ax842th" path="res://img/svg/moves/water_pelt.svg" id="44_noofx"]
 [ext_resource type="Texture2D" uid="uid://bcr8pkwywownb" path="res://img/svg/moves/dodge.svg" id="45_3empj"]
+[ext_resource type="Script" path="res://water/player_hud.gd" id="46_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ihpsq"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -725,7 +726,14 @@ replication_config = SubResource("SceneReplicationConfig_pushcube")
 public_visibility = false
 script = ExtResource("25_matchsync")
 
-[node name="gui" type="CanvasLayer" parent="." unique_id=2063923803]
+[node name="gui" type="CanvasLayer" parent="." node_paths=PackedStringArray("water_power", "water_attack", "water_wall", "water_counter", "water_pelt", "dodge") unique_id=2063923803]
+script = ExtResource("46_hud")
+water_power = NodePath("1")
+water_attack = NodePath("2")
+water_wall = NodePath("3")
+water_counter = NodePath("4")
+water_pelt = NodePath("5")
+dodge = NodePath("6")
 
 [node name="momentum_bar" type="TextureProgressBar" parent="gui" unique_id=1053859222]
 texture_filter = 1
@@ -789,6 +797,7 @@ text = "1"
 metadata/_edit_use_anchors_ = true
 
 [node name="2" type="Sprite2D" parent="gui" unique_id=507258054]
+material = SubResource("ShaderMaterial_yi86j")
 position = Vector2(604, 552)
 texture = ExtResource("41_yi86j")
 
@@ -803,6 +812,7 @@ text = "2"
 metadata/_edit_use_anchors_ = true
 
 [node name="3" type="Sprite2D" parent="gui" unique_id=84883926]
+material = SubResource("ShaderMaterial_yi86j")
 position = Vector2(740, 552)
 texture = ExtResource("42_caxlo")
 
@@ -817,6 +827,7 @@ text = "3"
 metadata/_edit_use_anchors_ = true
 
 [node name="4" type="Sprite2D" parent="gui" unique_id=585288351]
+material = SubResource("ShaderMaterial_yi86j")
 position = Vector2(869, 552)
 texture = ExtResource("43_06vkc")
 
@@ -831,6 +842,7 @@ text = "4"
 metadata/_edit_use_anchors_ = true
 
 [node name="5" type="Sprite2D" parent="gui" unique_id=1586714876]
+material = SubResource("ShaderMaterial_yi86j")
 position = Vector2(990, 552)
 texture = ExtResource("44_noofx")
 
@@ -845,6 +857,7 @@ text = "5"
 metadata/_edit_use_anchors_ = true
 
 [node name="6" type="Sprite2D" parent="gui" unique_id=1757087038]
+material = SubResource("ShaderMaterial_yi86j")
 position = Vector2(1102, 553)
 texture = ExtResource("45_3empj")
 

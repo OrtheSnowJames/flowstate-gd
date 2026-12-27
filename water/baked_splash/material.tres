@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dp5rqbie6fjk3"]
+
+[resource]
+resource_name = "Baked splash water"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.16, 0.57, 0.76, 0.65)
+metallic_specular = 0.85
+roughness = 0.1

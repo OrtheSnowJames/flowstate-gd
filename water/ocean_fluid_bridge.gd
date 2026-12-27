@@ -1,8 +1,6 @@
 # bridges poolks fluidbox to the api this games player gd expects the same api
 extends "res://poolk/fluid_box.gd"
 
-# the splash is a rising crown of actual water a procedural water sheet mesh
-const _SplashCrown := preload("res://water/splash.tscn")
 const _WaveShader := preload("res://water/wave.gdshader")
 const _DropletShader := preload("res://water/droplet.gdshader")
 const _BubbleBeam := preload("res://water/bubble_beam.gd")
@@ -467,14 +465,6 @@ func _wave_crest_point(u: float, v: float, w: float, h: float, curl: float, bow:
 	return Vector3(x, y, z)
 
 
-# override fluidboxs droplet particle splash spawn the water crown instead momentum mass x speed
-func _spawn_splash(pos: Vector3, momentum: float, _radius: float) -> void:
-	var crown := _SplashCrown.instantiate()
-	crown.autoplay = false
-	add_child(crown)
-	crown.global_position = Vector3(pos.x, global_position.y, pos.z)
-	var t := clampf(momentum / 300.0, 0.0, 1.0) # 0 ripple 1 cannonball
-	crown.scale = Vector3.ONE * lerpf(0.7, 2.2, t)
-	crown.duration = lerpf(0.6, 0.9, t)
-	crown.finished.connect(crown.queue_free)
-	crown.play()
+# Use the same bounded, reusable splash pool as Poolk.splash_at and body entries.
+func _spawn_splash(pos: Vector3, momentum: float, radius: float) -> void:
+	super._spawn_splash(_surface_point(pos), momentum, radius)

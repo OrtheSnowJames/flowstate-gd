@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="vr_icon.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.56417651"
+     inkscape:cx="293.34791"
+     inkscape:cy="570.74337"
+     inkscape:window-width="1512"
+     inkscape:window-height="839"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:#929292;stroke-width:0.264999"
+       d="M 89.813756,155.1884 175.35067,120.36265"
+       id="path1" />
+    <path
+       style="fill:#151515;stroke-width:0.264999;fill-opacity:1"
+       d="M 78.205176,163.74209 164.96404,120.36265 150.91155,86.758866 66.596595,127.69439 Z"
+       id="path2" />
+    <path
+       style="fill:#d4d2f9;fill-opacity:1;stroke-width:0.264999"
+       d="m 100.34547,152.81971 -6.75107,-11.66094 11.35408,-5.52361 5.21673,11.66095 z"
+       id="path3" />
+    <path
+       style="fill:#d4d2f9;fill-opacity:1;stroke-width:0.264999"
+       d="m 138.48558,135.02083 -6.75107,-11.66094 11.35408,-5.52361 5.21673,11.66095 z"
+       id="path3-5" />
+    <path
+       style="fill:#d4d2f9;fill-opacity:1;stroke-width:0.264999"
+       d="m 65.976383,126.73603 -23.935619,0.30686 -30.686689,-6.4442 0.306867,-5.83047 49.098702,6.4442 z"
+       id="path4" />
+    <path
+       style="fill:#d4d2f9;fill-opacity:1;stroke-width:0.264999"
+       d="m 150.97851,86.229596 -72.727453,-15.957078 -25.776819,6.751071 17.79828,-1.534335 35.903422,6.137339 39.27897,5.523605 z"
+       id="path5" />
+  </g>
+</svg>

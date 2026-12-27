@@ -1425,6 +1425,16 @@ func _on_connection_failed() -> void:
 func _on_server_disconnected() -> void:
 	push_warning("net: host closed the game")
 	_leave_current_game_to_menu()
+	Transition.blur_in()
+	var disconnect_prompt = preload("res://menu/dialogs/disconnect_prompt.tscn").instantiate()
+	disconnect_prompt.name = "HostLeftPrompt"
+	Transition.add_child(disconnect_prompt)
+	await disconnect_prompt.open(
+		"Host left the game",
+		"Back to Menu",
+		""
+	)
+	Transition.blur_out()
 
 
 @rpc("authority", "call_local", "reliable")

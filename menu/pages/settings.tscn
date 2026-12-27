@@ -1,55 +1,103 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://jsemc53wadni"]
 
-[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+[ext_resource type="PackedScene" uid="uid://uarc1b4ao3bs" path="res://menu/components/button.tscn" id="button"]
 [ext_resource type="PackedScene" path="res://menu/components/stepper.tscn" id="stepper"]
 
-[node name="Settings" type="VBoxContainer"]
+[node name="Settings" type="Control" unique_id=1335788136]
+custom_minimum_size = Vector2(0, 608)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_right = 561.0
+offset_bottom = 1044.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 18
-alignment = 1
 
-[node name="NameVoice" parent="." instance=ExtResource("button") groups=["menu_settings_name_voice"]]
-layout_mode = 2
+[node name="NameVoice" parent="." unique_id=1589124162 groups=["menu_settings_name_voice"] instance=ExtResource("button")]
+custom_minimum_size = Vector2(448, 100)
+layout_mode = 0
+offset_left = 56.0
+offset_right = 504.0
+pivot_offset = Vector2(224, 50)
 size_flags_horizontal = 4
 button_text = "Name and Voice Chat"
 
-[node name="Audio" parent="." instance=ExtResource("button") groups=["menu_settings_audio"]]
-layout_mode = 2
+[node name="Audio" parent="." unique_id=504916470 groups=["menu_settings_audio"] instance=ExtResource("button")]
+layout_mode = 0
+offset_left = 521.0
+offset_top = -1.0
+offset_right = 841.0
+offset_bottom = 99.0
 size_flags_horizontal = 4
 button_text = "Audio"
 
-[node name="Prompts" parent="." instance=ExtResource("button") groups=["menu_settings_prompts"]]
-layout_mode = 2
+[node name="Prompts" parent="." unique_id=1122843228 groups=["menu_settings_prompts"] instance=ExtResource("button")]
+custom_minimum_size = Vector2(468, 100)
+layout_mode = 0
+offset_left = 46.0
+offset_top = 103.0
+offset_right = 514.0
+offset_bottom = 203.0
+pivot_offset = Vector2(234, 50)
 size_flags_horizontal = 4
 button_text = "Gameplay Prompts: On"
 
-[node name="FrameLimit" parent="." instance=ExtResource("stepper") groups=["menu_settings_frame_limit"]]
-layout_mode = 2
+[node name="FrameLimit" parent="." unique_id=917643915 groups=["menu_settings_frame_limit"] instance=ExtResource("stepper")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 54.0
+offset_top = 219.0
+offset_right = 474.0
+offset_bottom = 319.0
 size_flags_horizontal = 4
-row_label = "Frame Limit"
+setting_name = "Frame Limit"
 
-[node name="CameraHeight" parent="." instance=ExtResource("stepper") groups=["menu_settings_camera_height"]]
-layout_mode = 2
+[node name="CameraHeight" parent="." unique_id=1841114296 groups=["menu_settings_camera_height"] instance=ExtResource("stepper")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 548.0
+offset_top = 221.0
+offset_right = 968.0
+offset_bottom = 321.0
 size_flags_horizontal = 4
-row_label = "Camera Height"
+setting_name = "Camera Height"
 
-[node name="CameraAngle" parent="." instance=ExtResource("stepper") groups=["menu_settings_camera_angle"]]
-layout_mode = 2
+[node name="CameraAngle" parent="." unique_id=738838715 groups=["menu_settings_camera_angle"] instance=ExtResource("stepper")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 53.0
+offset_top = 344.0
+offset_right = 473.0
+offset_bottom = 444.0
 size_flags_horizontal = 4
-row_label = "Angle"
+setting_name = "Angle"
 
-[node name="TurnSpeed" parent="." instance=ExtResource("stepper") groups=["menu_settings_turn_speed"]]
-layout_mode = 2
+[node name="TurnSpeed" parent="." unique_id=277935758 groups=["menu_settings_turn_speed"] instance=ExtResource("stepper")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 541.0
+offset_top = 349.0
+offset_right = 961.0
+offset_bottom = 449.0
 size_flags_horizontal = 4
-row_label = "A/D Sensitivity"
+setting_name = "A/D Sensitivity"
 
-[node name="Exponential" parent="." instance=ExtResource("button") groups=["menu_settings_exponential"]]
-layout_mode = 2
+[node name="Exponential" parent="." unique_id=282044001 groups=["menu_settings_exponential"] instance=ExtResource("button")]
+custom_minimum_size = Vector2(560, 100)
+layout_mode = 0
+offset_left = 42.0
+offset_top = 481.0
+offset_right = 602.0
+offset_bottom = 581.0
+pivot_offset = Vector2(280, 50)
 size_flags_horizontal = 4
 button_text = "Exponential Sensitivity: Off"
 
-[node name="Back" parent="." instance=ExtResource("button") groups=["menu_settings_back"]]
-layout_mode = 2
+[node name="Back" parent="." unique_id=393735834 groups=["menu_settings_back"] instance=ExtResource("button")]
+layout_mode = 0
+offset_left = 663.0
+offset_top = 483.0
+offset_right = 983.0
+offset_bottom = 583.0
 size_flags_horizontal = 4
 button_text = "Back"

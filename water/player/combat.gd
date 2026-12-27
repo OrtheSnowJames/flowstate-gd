@@ -2,6 +2,7 @@ extends RefCounted
 
 const Types = preload("res://water/player/types.gd")
 const WaterMove = Types.WaterMove
+const WATER_COUNTER_DURATION := 1.0
 
 
 static func _cast_water_move(player, kind: WaterMove, origin: Vector3, aim: Vector3, strength: float) -> void:
@@ -35,7 +36,7 @@ static func net_cast_water_move(player, kind: WaterMove, origin: Vector3, aim: V
 						player.water_power_damage_min, player.water_power_damage_max, hit)
 			player._play_water_action_anim("water_power")
 			if kind == WaterMove.COUNTER:
-				player._water_counter_timer = 1.0
+				player._water_counter_timer = WATER_COUNTER_DURATION
 				player.net_water_wall(origin + aim * 0.2, aim, 1.0)
 		WaterMove.ATTACK:
 			if player._ocean.has_method("send_attack_wave"):

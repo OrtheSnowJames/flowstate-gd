@@ -17,12 +17,12 @@ button_text = "Music: On"
 [node name="MusicVolume" parent="." instance=ExtResource("stepper") groups=["menu_audio_music_volume"]]
 layout_mode = 2
 size_flags_horizontal = 4
-row_label = "Music Volume"
+setting_name = "Music Volume"
 
 [node name="VoiceVolume" parent="." instance=ExtResource("stepper") groups=["menu_audio_voice_volume"]]
 layout_mode = 2
 size_flags_horizontal = 4
-row_label = "Voice Chat Volume"
+setting_name = "Voice Chat Volume"
 
 [node name="Credits" type="Label" parent="."]
 layout_mode = 2

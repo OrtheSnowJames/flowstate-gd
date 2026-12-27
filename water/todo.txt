@@ -1,0 +1,13 @@
+- new map (ocean2)
+- new gui
+- new player model
+- setting to shrink HUD
+- remake normal mode
+- remake combat
+- win screen
+- intermission at ocean1
+- 3 aiming systems
+	- mouse aim/mouse look
+	- mouse aim and mouse look
+	- a/d look and mouse aim (current)
+- stamina + hp system
