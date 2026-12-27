@@ -11,3 +11,9 @@
 	- mouse aim and mouse look
 	- a/d look and mouse aim (current)
 - stamina + hp system
+- hurdle on top of cube
+- much less jump height
+- publish flowstate 2 releases to flowstate gd repo
+- put all vr actions in the vr thing
+	- still deny access if no openxr runtime found
+- day/night mode
