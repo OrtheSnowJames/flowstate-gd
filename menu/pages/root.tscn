@@ -26,10 +26,10 @@ size_flags_vertical = 3
 
 [node name="NewLogo" parent="." unique_id=899221828 instance=ExtResource("logo")]
 layout_mode = 0
-offset_left = 4.0
-offset_top = -192.0
-offset_right = 720.0
-offset_bottom = 776.0
+offset_left = -13.0
+offset_top = -261.0
+offset_right = 703.0
+offset_bottom = 707.0
 size_flags_horizontal = 3
 
 [node name="VBoxContainer" type="Control" parent="." unique_id=739425975]
@@ -40,51 +40,65 @@ offset_bottom = 968.0
 
 [node name="Settings" parent="VBoxContainer" unique_id=675500730 groups=["menu_root_settings"] instance=ExtResource("button")]
 layout_mode = 0
+offset_left = -137.0
+offset_top = 4.0
+offset_right = 183.0
+offset_bottom = 104.0
 size_flags_horizontal = 4
 button_text = "Settings"
 
 [node name="Rooms" parent="VBoxContainer" unique_id=1407913225 groups=["menu_root_rooms"] instance=ExtResource("button")]
 layout_mode = 0
-offset_top = 104.0
-offset_bottom = 204.0
+offset_left = -137.0
+offset_top = 107.0
+offset_right = 183.0
+offset_bottom = 207.0
 size_flags_horizontal = 4
 button_text = "Rooms"
 
 [node name="EnterVR" parent="VBoxContainer" unique_id=528329102 groups=["menu_root_enter_vr"] instance=ExtResource("button")]
 layout_mode = 0
-offset_top = 208.0
-offset_bottom = 308.0
+offset_left = -137.0
+offset_top = 211.0
+offset_right = 183.0
+offset_bottom = 311.0
 size_flags_horizontal = 4
 button_text = "Enter VR"
 
 [node name="RealVR" parent="VBoxContainer" unique_id=58448996 groups=["menu_root_real_vr"] instance=ExtResource("button")]
 layout_mode = 0
-offset_top = 312.0
-offset_bottom = 412.0
+offset_left = -137.0
+offset_top = 315.0
+offset_right = 183.0
+offset_bottom = 415.0
 size_flags_horizontal = 4
 button_text = "Real VR"
 
 [node name="ExitVR" parent="VBoxContainer" unique_id=1638590688 groups=["menu_root_exit_vr"] instance=ExtResource("button")]
 layout_mode = 0
-offset_top = 416.0
-offset_bottom = 516.0
+offset_left = -137.0
+offset_top = 419.0
+offset_right = 183.0
+offset_bottom = 519.0
 size_flags_horizontal = 4
 button_text = "Exit VR"
 
 [node name="Quit" parent="VBoxContainer" unique_id=196035664 groups=["menu_root_quit"] instance=ExtResource("button")]
 layout_mode = 0
-offset_top = 520.0
-offset_bottom = 620.0
+offset_left = -137.0
+offset_top = 523.0
+offset_right = 183.0
+offset_bottom = 623.0
 size_flags_horizontal = 4
 button_text = "Quit"
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=963261832 groups=["menu_root_play"]]
 material = SubResource("ShaderMaterial_bjnqp")
 layout_mode = 0
-offset_left = 234.00002
-offset_top = 172.0
-offset_right = 1028.0
-offset_bottom = 1295.0
+offset_left = 23.000002
+offset_top = 118.99999
+offset_right = 817.0
+offset_bottom = 1242.0
 scale = Vector2(0.50109476, 0.55649716)
 texture_normal = ExtResource("6_k7lkv")
 texture_pressed = ExtResource("5_stokx")
