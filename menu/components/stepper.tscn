@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1vhmuifpaxcq"]
 
 [ext_resource type="Script" uid="uid://bax8ig6s7lsi3" path="res://menu/components/custom_slider.gd" id="1_pulsr"]
-[ext_resource type="Texture2D" uid="uid://bmoyjc4ceyloy" path="res://img/svg/button.svg" id="2_0egt3"]
+[ext_resource type="Texture2D" uid="uid://do10jd371xtnw" path="res://img/svg/slider_thinger.svg" id="2_0egt3"]
 [ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="font"]
 
 [sub_resource type="Shader" id="Shader_qcdyl"]
@@ -49,16 +49,16 @@ script = ExtResource("1_pulsr")
 
 [node name="Button" type="Sprite2D" parent="." unique_id=1950569785]
 material = SubResource("ShaderMaterial_5cww1")
-position = Vector2(196, 14)
-scale = Vector2(-0.6268902, 0.2245034)
+position = Vector2(173.07944, 62.15565)
+scale = Vector2(-0.81108975, 1.0975103)
 texture = ExtResource("2_0egt3")
 
 [node name="Row" type="Control" parent="." unique_id=1065398147]
 anchors_preset = 0
-offset_left = 24.0
-offset_top = 16.0
-offset_right = 408.0
-offset_bottom = 84.0
+offset_left = 15.0
+offset_top = 23.0
+offset_right = 399.0
+offset_bottom = 91.0
 
 [node name="RowLabel" type="Label" parent="Row" unique_id=547873874]
 layout_mode = 0
@@ -86,8 +86,8 @@ vertical_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="." unique_id=1643920624]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 40.0
-offset_right = 464.0
-offset_bottom = 56.0
+offset_left = 64.0
+offset_top = 47.0
+offset_right = 448.0
+offset_bottom = 63.0
 scale = Vector2(0.6399991, 1)

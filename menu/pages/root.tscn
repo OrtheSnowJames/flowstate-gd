@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://t1h42mirs3in" path="res://img/svg/settings_gear.svg" id="11_pjwr2"]
 [ext_resource type="Texture2D" uid="uid://8av55g34pxrr" path="res://img/svg/vr_icon.svg" id="12_r31op"]
 [ext_resource type="Texture2D" uid="uid://dnqvvjd4bkhxx" path="res://img/svg/x.svg" id="13_mhjpd"]
-[ext_resource type="PackedScene" uid="uid://uarc1b4ao3bs" path="res://menu/components/button.tscn" id="button"]
 [ext_resource type="PackedScene" uid="uid://c3ebw8t6xk4ve" path="res://menu/components/logo.tscn" id="logo"]
 [ext_resource type="Script" uid="uid://cywa7hwk78635" path="res://menu/components/texture_button_content.gd" id="play_content"]
 
@@ -47,39 +46,6 @@ offset_top = -261.0
 offset_right = 703.0
 offset_bottom = 707.0
 size_flags_horizontal = 3
-
-[node name="VBoxContainer" type="Control" parent="." unique_id=739425975]
-anchors_preset = 0
-offset_left = 840.0
-offset_right = 1160.0
-offset_bottom = 968.0
-
-[node name="Rooms" parent="VBoxContainer" unique_id=1407913225 groups=["menu_root_rooms"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = -137.0
-offset_top = 107.0
-offset_right = 183.0
-offset_bottom = 207.0
-size_flags_horizontal = 4
-button_text = "Rooms"
-
-[node name="RealVR" parent="VBoxContainer" unique_id=58448996 groups=["menu_root_real_vr"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = -137.0
-offset_top = 315.0
-offset_right = 183.0
-offset_bottom = 415.0
-size_flags_horizontal = 4
-button_text = "Real VR"
-
-[node name="ExitVR" parent="VBoxContainer" unique_id=1638590688 groups=["menu_root_exit_vr"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = -137.0
-offset_top = 419.0
-offset_right = 183.0
-offset_bottom = 519.0
-size_flags_horizontal = 4
-button_text = "Exit VR"
 
 [node name="Play" type="TextureButton" parent="." unique_id=963261832 groups=["menu_root_play"]]
 material = SubResource("ShaderMaterial_bjnqp")
@@ -244,7 +210,7 @@ position = Vector2(562.7678, 673.85785)
 scale = Vector2(0.7982523, 0.72057873)
 texture = ExtResource("12_r31op")
 
-[node name="Label" type="Label" parent="VR/Content" unique_id=140734598 groups=["menu_root_enter_vr"]]
+[node name="Label" type="Label" parent="VR/Content" unique_id=140734598]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

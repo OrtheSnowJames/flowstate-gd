@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://menu/components/button.tscn" id="button"]
+[ext_resource type="FontFile" path="res://IntroRust-Base.otf" id="font"]
+
+[node name="VR" type="VBoxContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+text = "VR"
+
+[node name="Rooms" parent="." instance=ExtResource("button") groups=["menu_vr_rooms"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Rooms"
+
+[node name="RealVR" parent="." instance=ExtResource("button") groups=["menu_vr_real_vr"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Real VR"
+
+[node name="ExitVR" parent="." instance=ExtResource("button") groups=["menu_vr_exit_vr"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Exit VR"
+
+[node name="Back" parent="." instance=ExtResource("button") groups=["menu_vr_back"]]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Back"

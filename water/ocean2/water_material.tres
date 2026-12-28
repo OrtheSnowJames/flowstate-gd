@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://poolk/ocean.gdshader" id="1_water"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("1_water")
+shader_parameter/color_shallow = Color(0.10, 0.49, 0.65, 1)
+shader_parameter/color_deep = Color(0.025, 0.24, 0.39, 1)
+shader_parameter/color_foam = Color(0.72, 0.9, 0.94, 1)
+shader_parameter/water_world_scale = 0.7
+shader_parameter/wave_scale = 3.0
+shader_parameter/wave_speed = 0.4
+shader_parameter/normal_strength = 1.2
+shader_parameter/wave_amp_scale = 0.2
+shader_parameter/chop_scale = 0.1
+shader_parameter/chop_contrast = 0.25
+shader_parameter/chop_max = 0.8
+shader_parameter/caustic_strength = 0.65
+shader_parameter/trail_count = 2
+shader_parameter/ripple_str = 0.0
+shader_parameter/foam_distance = 0.18
+shader_parameter/foam_strength = 0.24
+shader_parameter/shimmer_str = 0.6
+shader_parameter/shininess = 100.0
+shader_parameter/opacity = 0.76

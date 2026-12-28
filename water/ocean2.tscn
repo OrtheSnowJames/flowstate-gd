@@ -1,0 +1,322 @@
+[gd_scene load_steps=21 format=3 uid="uid://ccwaxup51rd3x"]
+
+[ext_resource type="PackedScene" path="res://blender/ocean2_pool.blend" id="1_pool"]
+[ext_resource type="PackedScene" path="res://blender/pool_cabana.blend" id="2_cabana"]
+[ext_resource type="PackedScene" path="res://blender/pool_lounger.blend" id="3_chair"]
+[ext_resource type="ArrayMesh" path="res://blender/ocean2_water.obj" id="4_surface"]
+[ext_resource type="Material" path="res://water/ocean2/water_material.tres" id="5_water"]
+[ext_resource type="Script" path="res://water/ocean2/water_surface.gd" id="6_clock"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.23, 0.49, 0.72, 1)
+sky_horizon_color = Color(0.76, 0.84, 0.88, 1)
+ground_bottom_color = Color(0.18, 0.23, 0.15, 1)
+ground_horizon_color = Color(0.76, 0.84, 0.88, 1)
+sun_angle_max = 18.0
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.81, 0.89, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.1
+ssao_intensity = 0.7
+
+[sub_resource type="StandardMaterial3D" id="RedMaterial"]
+albedo_color = Color(0.8, 0.075, 0.045, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="BlueMaterial"]
+albedo_color = Color(0.035, 0.22, 0.82, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="MarkerWhite"]
+albedo_color = Color(0.96, 0.94, 0.82, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="PoleMaterial"]
+albedo_color = Color(0.69, 0.7, 0.66, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="MarkerDisc"]
+top_radius = 1.45
+bottom_radius = 1.45
+height = 0.012
+radial_segments = 48
+
+[sub_resource type="TorusMesh" id="MarkerRing"]
+material = SubResource("MarkerWhite")
+inner_radius = 1.50
+outer_radius = 1.58
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="FlagPole"]
+material = SubResource("PoleMaterial")
+top_radius = 0.035
+bottom_radius = 0.045
+height = 3.5
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="FlagCloth"]
+size = Vector3(1.5, 0.9, 0.035)
+
+[sub_resource type="CylinderShape3D" id="RedWaterVolume"]
+height = 1.89
+radius = 8.0
+
+[sub_resource type="CylinderShape3D" id="CenterWaterVolume"]
+height = 1.89
+radius = 11.0
+
+[sub_resource type="CylinderShape3D" id="BlueWaterVolume"]
+height = 1.89
+radius = 7.0
+
+[node name="Main" type="Node3D" unique_id=287469867]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-58, -32, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.45
+shadow_enabled = true
+directional_shadow_max_distance = 110.0
+
+[node name="Pool" parent="." instance=ExtResource("1_pool")]
+
+[node name="Water" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Surface" type="MeshInstance3D" parent="Water"]
+position = Vector3(0, -0.05, 0)
+cast_shadow = 0
+mesh = ExtResource("4_surface")
+material_override = ExtResource("5_water")
+script = ExtResource("6_clock")
+
+[node name="RedBasin" type="CollisionShape3D" parent="Water"]
+position = Vector3(-12, -0.995, 9)
+shape = SubResource("RedWaterVolume")
+
+[node name="CenterBasin" type="CollisionShape3D" parent="Water"]
+position = Vector3(0, -0.995, 0)
+shape = SubResource("CenterWaterVolume")
+
+[node name="BlueBasin" type="CollisionShape3D" parent="Water"]
+position = Vector3(12, -0.995, -9)
+shape = SubResource("BlueWaterVolume")
+
+[node name="Cabanas" type="Node3D" parent="."]
+
+[node name="Cabana01" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(0.08304548, 0, -0.99654576, 0, 1, 0, 0.99654576, 0, 0.08304548, -24.000000, 0.160000, 10.000000)
+
+[node name="Cabana02" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(0.97439120, 0, -0.22485951, 0, 1, 0, 0.22485951, 0, 0.97439120, -15.000000, 0.160000, 22.000000)
+
+[node name="Cabana03" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(0.80873608, 0, 0.58817170, 0, 1, 0, -0.58817170, 0, 0.80873608, -4.000000, 0.160000, 20.000000)
+
+[node name="Cabana04" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(-0.58123819, 0, -0.81373347, 0, 1, 0, 0.81373347, 0, -0.58123819, -14.000000, 0.160000, -10.000000)
+
+[node name="Cabana05" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(-0.77395730, 0, -0.63323779, 0, 1, 0, 0.63323779, 0, -0.77395730, 3.000000, 0.160000, -20.000000)
+
+[node name="Cabana06" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(-0.80873608, 0, 0.58817170, 0, 1, 0, -0.58817170, 0, -0.80873608, 20.000000, 0.160000, -20.000000)
+
+[node name="Cabana07" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(0.20952909, 0, 0.97780241, 0, 1, 0, -0.97780241, 0, 0.20952909, 26.000000, 0.160000, -6.000000)
+
+[node name="Cabana08" parent="Cabanas" instance=ExtResource("2_cabana")]
+transform = Transform3D(0.38074981, 0, 0.92467810, 0, 1, 0, -0.92467810, 0, 0.38074981, 17.000000, 0.160000, 7.000000)
+
+[node name="LoungeChairs" type="Node3D" parent="."]
+
+[node name="Chair01" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.51957611, 0, -0.85442417, 0, 1, 0, 0.85442417, 0, -0.51957611, -21.219780, 0.160000, 2.607725)
+
+[node name="Chair02" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.51957611, 0, -0.85442417, 0, 1, 0, 0.85442417, 0, -0.51957611, -21.895229, 0.160000, 3.718476)
+
+[node name="Chair03" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.50224157, 0, -0.86472736, 0, 1, 0, 0.86472736, 0, 0.50224157, -22.019542, 0.160000, 14.046783)
+
+[node name="Chair04" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.50224157, 0, -0.86472736, 0, 1, 0, 0.86472736, 0, 0.50224157, -21.366628, 0.160000, 15.170929)
+
+[node name="Chair05" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.91639673, 0, 0.40027120, 0, 1, 0, -0.40027120, 0, 0.91639673, 4.982193, 0.160000, 13.318416)
+
+[node name="Chair06" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.91639673, 0, 0.40027120, 0, 1, 0, -0.40027120, 0, 0.91639673, 6.173508, 0.160000, 12.798064)
+
+[node name="Chair07" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.47959286, 0, 0.87749113, 0, 1, 0, -0.87749113, 0, 0.47959286, 12.158132, 0.160000, 7.361512)
+
+[node name="Chair08" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.47959286, 0, 0.87749113, 0, 1, 0, -0.87749113, 0, 0.47959286, 12.781602, 0.160000, 6.220774)
+
+[node name="Chair09" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.64513344, 0, 0.76406992, 0, 1, 0, -0.76406992, 0, 0.64513344, 19.291010, 0.160000, -1.826443)
+
+[node name="Chair10" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(0.64513344, 0, 0.76406992, 0, 1, 0, -0.76406992, 0, 0.64513344, 20.129683, 0.160000, -2.819734)
+
+[node name="Chair11" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.32032172, 0, 0.94730882, 0, 1, 0, -0.94730882, 0, -0.32032172, 21.848626, 0.160000, -11.712965)
+
+[node name="Chair12" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.32032172, 0, 0.94730882, 0, 1, 0, -0.94730882, 0, -0.32032172, 21.432208, 0.160000, -12.944467)
+
+[node name="Chair13" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.98548041, 0, 0.16978917, 0, 1, 0, -0.16978917, 0, -0.98548041, 14.441064, 0.160000, -18.928403)
+
+[node name="Chair14" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.98548041, 0, 0.16978917, 0, 1, 0, -0.16978917, 0, -0.98548041, 13.159939, 0.160000, -19.149129)
+
+[node name="Chair15" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.64853514, 0, -0.76118472, 0, 1, 0, 0.76118472, 0, -0.64853514, 4.617307, 0.160000, -16.060711)
+
+[node name="Chair16" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.64853514, 0, -0.76118472, 0, 1, 0, 0.76118472, 0, -0.64853514, 3.774211, 0.160000, -15.071171)
+
+[node name="Chair17" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.99724956, 0, 0.07411685, 0, 1, 0, -0.07411685, 0, -0.99724956, 1.727878, 0.160000, -15.313237)
+
+[node name="Chair18" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.99724956, 0, 0.07411685, 0, 1, 0, -0.07411685, 0, -0.99724956, 0.431454, 0.160000, -15.409589)
+
+[node name="Chair19" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.88407044, 0, -0.46735367, 0, 1, 0, 0.46735367, 0, -0.88407044, -6.131999, 0.160000, -12.819534)
+
+[node name="Chair20" parent="LoungeChairs" instance=ExtResource("3_chair")]
+transform = Transform3D(-0.88407044, 0, -0.46735367, 0, 1, 0, 0.46735367, 0, -0.88407044, -7.281291, 0.160000, -12.211974)
+
+[node name="TeamSpawns" type="Node3D" parent="."]
+
+[node name="RedTeam" type="Marker3D" parent="TeamSpawns" groups=["redteam_spawn"]]
+transform = Transform3D(0.60000000, 0, -0.80000000, 0, 1, 0, 0.80000000, 0, 0.60000000, -12.000000, 0.000000, 9.000000)
+gizmo_extents = 1.5
+
+[node name="FloorDisc" type="MeshInstance3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(0, -1.928, 0)
+mesh = SubResource("MarkerDisc")
+material_override = SubResource("RedMaterial")
+
+[node name="FloorRing" type="MeshInstance3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(0, -1.92, 0)
+mesh = SubResource("MarkerRing")
+
+[node name="Label" type="Label3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(0, 1.4, 0)
+billboard = 1
+text = "RED TEAM"
+font_size = 64
+pixel_size = 0.012
+outline_size = 12
+modulate = Color(1, 0.97, 0.91, 1)
+outline_modulate = Color(0.5, 0.025, 0.015, 1)
+
+[node name="Spawn01" type="Marker3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(-1.8, 0, 0)
+
+[node name="Spawn02" type="Marker3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(1.8, 0, 0)
+
+[node name="Spawn03" type="Marker3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(-1.8, 0, 1.7)
+
+[node name="Spawn04" type="Marker3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(0, 0, 1.7)
+
+[node name="Spawn05" type="Marker3D" parent="TeamSpawns/RedTeam"]
+position = Vector3(1.8, 0, 1.7)
+
+[node name="BlueTeam" type="Marker3D" parent="TeamSpawns" groups=["blueteam_spawn"]]
+transform = Transform3D(-0.60000000, 0, 0.80000000, 0, 1, 0, -0.80000000, 0, -0.60000000, 12.000000, 0.000000, -9.000000)
+gizmo_extents = 1.5
+
+[node name="FloorDisc" type="MeshInstance3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(0, -1.928, 0)
+mesh = SubResource("MarkerDisc")
+material_override = SubResource("BlueMaterial")
+
+[node name="FloorRing" type="MeshInstance3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(0, -1.92, 0)
+mesh = SubResource("MarkerRing")
+
+[node name="Label" type="Label3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(0, 1.4, 0)
+billboard = 1
+text = "BLUE TEAM"
+font_size = 64
+pixel_size = 0.012
+outline_size = 12
+modulate = Color(1, 0.97, 0.91, 1)
+outline_modulate = Color(0.015, 0.065, 0.4, 1)
+
+[node name="Spawn01" type="Marker3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(-1.8, 0, 0)
+
+[node name="Spawn02" type="Marker3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(1.8, 0, 0)
+
+[node name="Spawn03" type="Marker3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(-1.8, 0, 1.7)
+
+[node name="Spawn04" type="Marker3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(0, 0, 1.7)
+
+[node name="Spawn05" type="Marker3D" parent="TeamSpawns/BlueTeam"]
+position = Vector3(1.8, 0, 1.7)
+
+[node name="TeamFlags" type="Node3D" parent="."]
+
+[node name="RedFlag" type="Node3D" parent="TeamFlags"]
+transform = Transform3D(0.60000000, 0, -0.80000000, 0, 1, 0, 0.80000000, 0, 0.60000000, -19.320000, 0.160000, 14.490000)
+
+[node name="Pole" type="MeshInstance3D" parent="TeamFlags/RedFlag"]
+position = Vector3(0, 1.75, 0)
+mesh = SubResource("FlagPole")
+
+[node name="Flag" type="MeshInstance3D" parent="TeamFlags/RedFlag"]
+position = Vector3(0.77, 2.95, 0)
+mesh = SubResource("FlagCloth")
+material_override = SubResource("RedMaterial")
+
+[node name="BlueFlag" type="Node3D" parent="TeamFlags"]
+transform = Transform3D(-0.60000000, 0, 0.80000000, 0, 1, 0, -0.80000000, 0, -0.60000000, 18.520000, 0.160000, -13.890000)
+
+[node name="Pole" type="MeshInstance3D" parent="TeamFlags/BlueFlag"]
+position = Vector3(0, 1.75, 0)
+mesh = SubResource("FlagPole")
+
+[node name="Flag" type="MeshInstance3D" parent="TeamFlags/BlueFlag"]
+position = Vector3(0.77, 2.95, 0)
+mesh = SubResource("FlagCloth")
+material_override = SubResource("BlueMaterial")
+
+[node name="OverviewCamera" type="Camera3D" parent="."]
+position = Vector3(28, 48, 48)
+rotation_degrees = Vector3(-40.43, 30.26, 0)
+projection = 1
+size = 57.0
+near = 0.1
+far = 250.0
+current = true

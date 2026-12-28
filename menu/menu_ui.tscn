@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://menu/pages/custom_server.tscn" id="custom_server"]
 [ext_resource type="PackedScene" path="res://menu/pages/settings.tscn" id="settings"]
 [ext_resource type="PackedScene" path="res://menu/pages/audio.tscn" id="audio"]
+[ext_resource type="PackedScene" path="res://menu/pages/video.tscn" id="video"]
+[ext_resource type="PackedScene" path="res://menu/pages/vr.tscn" id="vr"]
 
 [node name="UI" type="CanvasLayer"]
 
@@ -47,6 +49,14 @@ layout_mode = 2
 visible = false
 
 [node name="Audio" parent="MenuScroll/MenuScreen" instance=ExtResource("audio")]
+layout_mode = 2
+visible = false
+
+[node name="Video" parent="MenuScroll/MenuScreen" instance=ExtResource("video")]
+layout_mode = 2
+visible = false
+
+[node name="VR" parent="MenuScroll/MenuScreen" instance=ExtResource("vr")]
 layout_mode = 2
 visible = false
 

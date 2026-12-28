@@ -1551,7 +1551,15 @@ func pool_party() -> Node3D:
 func party_spawn_position(id: int, team: int) -> Vector3:
 	var mates := _peers_on_team(team)
 	var slot := maxi(mates.find(id), 0)
-	return Vector3(-22.0 + (slot % 3) * 3.0, 9.0, (-1.0 if team == PLAYER_SCRIPT.Team.RED else 1.0) * (5.0 + (slot / 3) * 3.0))
+	var scene := get_tree().current_scene
+	var spawn_name := "RedStart" if team == PLAYER_SCRIPT.Team.RED else "BlueStart"
+	var spawn_point := scene.get_node_or_null(spawn_name) as Node3D if scene else null
+	var origin := spawn_point.global_position if spawn_point else _SPAWN_ORIGIN
+	return origin + Vector3(
+		(slot % 3) * 3.0,
+		0.0,
+		(-1.0 if team == PLAYER_SCRIPT.Team.RED else 1.0) * (slot / 3) * 3.0,
+	)
 
 
 func try_pickup_balloon(player: Node3D) -> bool:

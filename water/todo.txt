@@ -17,3 +17,6 @@
 - put all vr actions in the vr thing
 	- still deny access if no openxr runtime found
 - day/night mode
+- lifeguard buoys
+- lighter and heavier classes
+- character customization

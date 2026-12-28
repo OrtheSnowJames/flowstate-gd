@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="mic.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.48843479"
+     inkscape:cx="89.059995"
+     inkscape:cy="309.15079"
+     inkscape:window-width="1512"
+     inkscape:window-height="839"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="swatch4"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#d1d1d1;stop-opacity:1;"
+         offset="0"
+         id="stop4" />
+    </linearGradient>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:#1a1a1a;fill-opacity:1;stroke-width:0.264999"
+       d="M 47.139756,211.86407 82.626987,176.9065 h 51.377033 l 48.72874,30.72029 z"
+       id="path9" />
+    <path
+       style="fill:#1a1a1a;fill-opacity:1;stroke-width:0.264999"
+       d="m 93.677921,175.74619 v -23.61965 l 31.626309,-1.201 -0.80067,25.62131 z"
+       id="path10" />
+    <path
+       style="fill:#1a1a1a;fill-opacity:1;stroke-width:0.264999"
+       d="m 106.0391,151.13871 -3.07998,-5.71995 16.27986,-0.44 -3.51997,6.59994 -12.31989,-0.21999 z"
+       id="path11" />
+    <path
+       style="fill:#1a1a1a;fill-opacity:1;stroke-width:0.264999"
+       d="m 105.8191,143.43878 -0.66,-21.77982 10.77991,-0.22 -0.44,22.21981 z"
+       id="path12" />
+    <path
+       style="fill:#151515;fill-opacity:1;stroke-width:0.264999"
+       d="M 100.536,119.74409 79.693166,106.4619 77.649752,80.714875 h 67.228338 l 1.02171,22.681905 -16.96034,16.96034 z"
+       id="path13" />
+    <path
+       style="fill:#6b6b6b;fill-opacity:1;stroke-width:0.264999"
+       d="m 77.482217,77.674482 0.384527,-44.412886 18.072775,-7.690542 h 35.761021 l 12.88166,11.728078 v 40.37535 L 77.289953,79.21259 Z"
+       id="path14" />
+  </g>
+</svg>

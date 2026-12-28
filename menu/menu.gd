@@ -11,10 +11,11 @@ var _couch_guest := false
 func _ready() -> void:
 	_bind_button("menu_root_play", _show_play)
 	_bind_button("menu_root_settings", _show_settings)
-	_bind_button("menu_root_rooms", CouchParty.open_panel)
-	_bind_button("menu_root_enter_vr", _toggle_vr)
-	_bind_button("menu_root_real_vr", VR.enter_immersive)
-	_bind_button("menu_root_exit_vr", VR.exit_immersive)
+	_bind_button("menu_root_enter_vr", _open_vr)
+	_bind_button("menu_vr_rooms", CouchParty.open_panel)
+	_bind_button("menu_vr_real_vr", VR.enter_immersive)
+	_bind_button("menu_vr_exit_vr", VR.exit_immersive)
+	_bind_button("menu_vr_back", _show_root)
 	_bind_button("menu_root_quit", _quit)
 	_bind_button("menu_play_quick_play", Matchmaking.quick_play)
 	_bind_button("menu_play_join_code", _open_code_prompt)
@@ -27,9 +28,11 @@ func _ready() -> void:
 	_bind_button("menu_custom_server_back", _show_play)
 	_bind_button("menu_settings_name_voice", _on_edit_name)
 	_bind_button("menu_settings_audio", _show_audio_settings)
+	_bind_button("menu_settings_video", _show_video_settings)
 	_bind_button("menu_settings_prompts", _toggle_movement_prompts)
 	_bind_button("menu_settings_exponential", _toggle_exponential_sensitivity)
 	_bind_button("menu_settings_back", _show_root)
+	_bind_button("menu_video_back", _show_settings)
 	_bind_button("menu_audio_music", _toggle_music)
 	_bind_button("menu_audio_back", _show_settings)
 	_bind_slider("menu_settings_frame_limit", 0, _frame_limit_options().size() - 1, 1, _set_frame_limit)
@@ -41,7 +44,9 @@ func _ready() -> void:
 	_bind_button("menu_guest_rooms", CouchParty.open_panel)
 	VR.mode_changed.connect(func():
 		if _menu_screen.current_page == "Root":
-			_show_root())
+			_show_root()
+		elif _menu_screen.current_page == "VR":
+			_show_vr())
 	_show_root()
 	CouchParty.changed.connect(_refresh_couch_guest)
 	_refresh_couch_guest()
@@ -93,12 +98,18 @@ func _refresh_couch_guest() -> void:
 
 # screens
 func _show_root() -> void:
-	_set_control("menu_root_rooms", "visible", VR.active and not VR.immersive)
-	_set_control("menu_root_enter_vr", "visible", not VR.active and not VR.immersive)
-	_set_control("menu_root_real_vr", "visible", VR.active and not VR.immersive)
-	_set_control("menu_root_exit_vr", "visible", VR.immersive)
 	_set_control("menu_root_quit", "visible", not VR.immersive)
 	_menu_screen.show_page("Root")
+
+
+func _show_vr() -> void:
+	if not VR.active:
+		_show_root()
+		return
+	_set_control("menu_vr_rooms", "visible", not VR.immersive)
+	_set_control("menu_vr_real_vr", "visible", not VR.immersive)
+	_set_control("menu_vr_exit_vr", "visible", VR.immersive)
+	_menu_screen.show_page("VR")
 
 
 func _show_play() -> void:
@@ -114,7 +125,7 @@ func _show_custom_server() -> void:
 	_menu_screen.show_page("CustomServer")
 
 
-func _toggle_vr() -> void:
+func _open_vr() -> void:
 	if Transition.has_node("OpenXRPrompt"):
 		return
 
@@ -129,8 +140,9 @@ func _toggle_vr() -> void:
 			""
 		)
 		Transition.blur_out()
+		return
 
-	_show_root()
+	_show_vr()
 
 
 func _quit() -> void:
@@ -164,6 +176,10 @@ func _open_code_prompt() -> void:
 
 func _show_settings() -> void:
 	_set_control("menu_settings_prompts", "button_text", "Gameplay Prompts: %s" % ("On" if Settings.show_movement_prompts else "Off"))
+	_menu_screen.show_page("Settings")
+
+
+func _show_video_settings() -> void:
 	var limits := _frame_limit_options()
 	var frame_slider := _menu_control("menu_settings_frame_limit")
 	if frame_slider:
@@ -173,7 +189,7 @@ func _show_settings() -> void:
 	_sync_slider("menu_settings_camera_angle", Settings.camera_pitch_deg, "%d°" % int(Settings.camera_pitch_deg))
 	_sync_slider("menu_settings_turn_speed", Settings.turn_speed, "%.1f" % Settings.turn_speed)
 	_set_control("menu_settings_exponential", "button_text", "Exponential Sensitivity: %s" % ("On" if Settings.exponential_turn_sensitivity else "Off"))
-	_menu_screen.show_page("Settings")
+	_menu_screen.show_page("Video")
 
 
 func _toggle_movement_prompts() -> void:
@@ -254,7 +270,7 @@ func _set_turn_speed(value: float) -> String:
 func _toggle_exponential_sensitivity() -> void:
 	Settings.exponential_turn_sensitivity = not Settings.exponential_turn_sensitivity
 	Settings.save_settings()
-	_show_settings()
+	_show_video_settings()
 
 
 # play

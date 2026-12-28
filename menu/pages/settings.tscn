@@ -1,103 +1,137 @@
 [gd_scene format=3 uid="uid://jsemc53wadni"]
 
+[ext_resource type="Shader" uid="uid://c7kmo0fumfq5a" path="res://shaders/tint_except_white.gdshader" id="2_x3lvv"]
+[ext_resource type="Texture2D" uid="uid://cscr0na84yybg" path="res://img/svg/button_hovered.svg" id="3_54y1r"]
+[ext_resource type="Texture2D" uid="uid://cqc5b0ynp27e7" path="res://img/svg/button_pressed.svg" id="4_xt1gn"]
+[ext_resource type="Texture2D" uid="uid://bmoyjc4ceyloy" path="res://img/svg/button.svg" id="5_rpdry"]
+[ext_resource type="Script" uid="uid://cywa7hwk78635" path="res://menu/components/texture_button_content.gd" id="6_lbmui"]
+[ext_resource type="Texture2D" uid="uid://jk2ojne7mq6c" path="res://img/svg/mic.svg" id="7_wwher"]
+[ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="8_f7xdu"]
+[ext_resource type="Texture2D" uid="uid://bksqpagea53qd" path="res://img/arrow.png" id="9_pn5qe"]
 [ext_resource type="PackedScene" uid="uid://uarc1b4ao3bs" path="res://menu/components/button.tscn" id="button"]
-[ext_resource type="PackedScene" path="res://menu/components/stepper.tscn" id="stepper"]
 
-[node name="Settings" type="Control" unique_id=1335788136]
-custom_minimum_size = Vector2(0, 608)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5orhm"]
+resource_local_to_scene = true
+shader = ExtResource("2_x3lvv")
+shader_parameter/tint_color = Color(0.92686975, 0.45525265, 0.6426963, 1)
+shader_parameter/white_tolerance = 0.010000000475
+
+[node name="Settings" type="Control" unique_id=1907758737]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 1.0
-offset_right = 561.0
-offset_bottom = 1044.0
+offset_right = 794.0
+offset_bottom = 1595.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="NameVoice" parent="." unique_id=1589124162 groups=["menu_settings_name_voice"] instance=ExtResource("button")]
 custom_minimum_size = Vector2(448, 100)
 layout_mode = 0
-offset_left = 56.0
-offset_right = 504.0
+offset_left = 173.0
+offset_right = 621.0
 pivot_offset = Vector2(224, 50)
 size_flags_horizontal = 4
 button_text = "Name and Voice Chat"
 
-[node name="Audio" parent="." unique_id=504916470 groups=["menu_settings_audio"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = 521.0
-offset_top = -1.0
-offset_right = 841.0
-offset_bottom = 99.0
+[node name="Categories" type="Control" parent="." unique_id=682908325]
+anchors_preset = 0
+offset_left = 68.0
+offset_top = 118.0
+offset_right = 726.0
+offset_bottom = 218.0
 size_flags_horizontal = 4
-button_text = "Audio"
+
+[node name="Video" parent="Categories" unique_id=1483370536 groups=["menu_settings_video"] instance=ExtResource("button")]
+layout_mode = 0
+offset_left = 475.0
+offset_top = 49.0
+offset_right = 795.0
+offset_bottom = 149.0
+size_flags_horizontal = 4
+button_text = "Video"
+
+[node name="Audio" type="TextureButton" parent="Categories" unique_id=569595049 groups=["menu_settings_audio"]]
+material = SubResource("ShaderMaterial_5orhm")
+layout_mode = 0
+offset_left = 16.0
+offset_top = -210.0
+offset_right = 810.0
+offset_bottom = 913.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_54y1r")
+texture_pressed = ExtResource("4_xt1gn")
+texture_hover = ExtResource("5_rpdry")
+script = ExtResource("6_lbmui")
+hover_offset = Vector2(-0.023380425, 0.016428586)
+pressed_offset = Vector2(-0.029112095, 0.03809879)
+
+[node name="Content" type="Control" parent="Categories/Audio" unique_id=279632036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Mic" type="Sprite2D" parent="Categories/Audio/Content" unique_id=617665811]
+position = Vector2(528, 615)
+rotation = -0.37350047
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_wwher")
+
+[node name="WaveClip" type="Polygon2D" parent="Categories/Audio/Content" unique_id=292887011]
+clip_children = 1
+position = Vector2(0, -1.7969408)
+antialiased = true
+texture = ExtResource("7_wwher")
+polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
+
+[node name="Label" type="Label" parent="Categories/Audio/Content" unique_id=696147120]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -15.5
+offset_right = -10.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3252695, 2.3252695)
+pivot_offset = Vector2(68.5, -37)
+theme_override_fonts/font = ExtResource("8_f7xdu")
+theme_override_font_sizes/font_size = 26
+text = "Audio"
+
+[node name="Arrow" type="TextureRect" parent="Categories/Audio/Content" unique_id=1552653137]
+layout_mode = 0
+offset_left = 155.65916
+offset_top = 486.97467
+offset_right = 255.65918
+offset_bottom = 586.9747
+scale = Vector2(1.3227273, 1.295345)
+mouse_filter = 2
+texture = ExtResource("9_pn5qe")
 
 [node name="Prompts" parent="." unique_id=1122843228 groups=["menu_settings_prompts"] instance=ExtResource("button")]
 custom_minimum_size = Vector2(468, 100)
 layout_mode = 0
-offset_left = 46.0
-offset_top = 103.0
-offset_right = 514.0
-offset_bottom = 203.0
+offset_left = 176.0
+offset_top = 386.0
+offset_right = 644.0
+offset_bottom = 486.0
 pivot_offset = Vector2(234, 50)
 size_flags_horizontal = 4
 button_text = "Gameplay Prompts: On"
 
-[node name="FrameLimit" parent="." unique_id=917643915 groups=["menu_settings_frame_limit"] instance=ExtResource("stepper")]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 54.0
-offset_top = 219.0
-offset_right = 474.0
-offset_bottom = 319.0
-size_flags_horizontal = 4
-setting_name = "Frame Limit"
-
-[node name="CameraHeight" parent="." unique_id=1841114296 groups=["menu_settings_camera_height"] instance=ExtResource("stepper")]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 548.0
-offset_top = 221.0
-offset_right = 968.0
-offset_bottom = 321.0
-size_flags_horizontal = 4
-setting_name = "Camera Height"
-
-[node name="CameraAngle" parent="." unique_id=738838715 groups=["menu_settings_camera_angle"] instance=ExtResource("stepper")]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 53.0
-offset_top = 344.0
-offset_right = 473.0
-offset_bottom = 444.0
-size_flags_horizontal = 4
-setting_name = "Angle"
-
-[node name="TurnSpeed" parent="." unique_id=277935758 groups=["menu_settings_turn_speed"] instance=ExtResource("stepper")]
-layout_mode = 0
-anchors_preset = 0
-offset_left = 541.0
-offset_top = 349.0
-offset_right = 961.0
-offset_bottom = 449.0
-size_flags_horizontal = 4
-setting_name = "A/D Sensitivity"
-
-[node name="Exponential" parent="." unique_id=282044001 groups=["menu_settings_exponential"] instance=ExtResource("button")]
-custom_minimum_size = Vector2(560, 100)
-layout_mode = 0
-offset_left = 42.0
-offset_top = 481.0
-offset_right = 602.0
-offset_bottom = 581.0
-pivot_offset = Vector2(280, 50)
-size_flags_horizontal = 4
-button_text = "Exponential Sensitivity: Off"
-
 [node name="Back" parent="." unique_id=393735834 groups=["menu_settings_back"] instance=ExtResource("button")]
 layout_mode = 0
-offset_left = 663.0
-offset_top = 483.0
-offset_right = 983.0
-offset_bottom = 583.0
+offset_left = 230.0
+offset_top = 507.0
+offset_right = 550.0
+offset_bottom = 607.0
 size_flags_horizontal = 4
 button_text = "Back"
