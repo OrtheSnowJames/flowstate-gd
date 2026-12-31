@@ -44,9 +44,9 @@ size_flags_horizontal = 4
 [node name="Video" parent="Categories" unique_id=1483370536 groups=["menu_settings_video"] instance=ExtResource("button")]
 layout_mode = 0
 offset_left = 475.0
-offset_top = 49.0
+offset_top = 50.0
 offset_right = 795.0
-offset_bottom = 149.0
+offset_bottom = 150.0
 size_flags_horizontal = 4
 button_text = "Video"
 
@@ -115,6 +115,17 @@ offset_bottom = 586.9747
 scale = Vector2(1.3227273, 1.295345)
 mouse_filter = 2
 texture = ExtResource("9_pn5qe")
+
+[node name="Prompts2" parent="." unique_id=755197354 groups=["menu_settings_night_mode"] instance=ExtResource("button")]
+custom_minimum_size = Vector2(468, 100)
+layout_mode = 0
+offset_left = 628.0
+offset_top = 31.0
+offset_right = 1096.0
+offset_bottom = 131.0
+pivot_offset = Vector2(234, 50)
+size_flags_horizontal = 4
+button_text = "Night Mode: Off"
 
 [node name="Prompts" parent="." unique_id=1122843228 groups=["menu_settings_prompts"] instance=ExtResource("button")]
 custom_minimum_size = Vector2(468, 100)

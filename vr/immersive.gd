@@ -319,6 +319,8 @@ func swim(body, delta: float) -> void:
 		body.dir = Basis(Vector3.UP, head.global_rotation.y) * Vector3(input.x, 0, input.y)
 	var target: float = body.max_momentum if moving and swim_enabled else 0.0
 	var gain: float = SWIM_MOMENTUM_GAIN if target > body.momentum else SWIM_MOMENTUM_LOSS
+	if target > body.momentum:
+		gain *= body.swim_momentum_gain_mult
 	body.momentum = move_toward(body.momentum, target, gain * delta)
 	body.movement_state = body.MovementState.SWIM if moving and swim_enabled else body.MovementState.GLIDE
 	if body.momentum <= 0.0:

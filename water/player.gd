@@ -54,14 +54,17 @@ const _LIFEGUARD_MOMENTUM_GAIN_MULT := 1.3
 const _LIFEGUARD_MOMENTUM_LOSS_MULT := 0.5
 const _LIFEGUARD_WATER_WALL_BLOCK_REDUCTION := 0.1 # the kickboard block 90 of the hit never lands
 
-const _CHARACTER_MESH := preload("res://mesh/character.glb")
-const _LIFEGUARD_MESH := preload("res://mesh/lifeguard.glb")
+const _CHARACTER_MESH := preload("res://blender/basic_character.blend")
+# Keep the imported character's feet at the bottom of the 2.2 m capsule.
+const _CHARACTER_TRANSFORM := Transform3D(Basis(Vector3(1.25, 0, 0), Vector3(0, 1.25, 0), Vector3(0, 0, 1.25)), Vector3(0, -0.9, 0))
+# The authored swim pose points left of the rig's forward axis.
+const _SWIM_VISUAL_YAW_DEGREES := -14.08878
 const _REVIVE_PROMPT := preload("res://prompts/revive_prompt.tscn")
 const _MOVEMENT_PROMPT := preload("res://prompts/movement_prompt.tscn")
 const _NAMEPLATE := preload("res://water/nameplate.tscn")
 const WATER_BALLOON := preload("res://water/water_balloon.tscn")
 
-# team kit colours both rigs mesh character glb mesh lifeguard glb are textured off
+# Team colors are applied to the Blender character's waistband.
 const _TEAM_COLORS: Dictionary = {
 	Team.RED: Color("d92d2d"),
 	Team.BLUE: Color("2d6bd9"),
@@ -112,9 +115,9 @@ var last_d_press := -1000.0
 # resistance applied to movement while submerged
 @export var water_linear_drag: float = 3.0
 # half the bodys height used to measure how much of it is under water
-@export var body_half_height: float = 1.0
-# downward probe length used to detect ground for walking
-@export var ground_probe: float = 1.1
+@export var body_half_height: float = 1.1
+# Reach below the feet so a buoyant swimmer can settle into shallow-water walking.
+@export var ground_probe: float = 1.3
 # forward probe length used to detect a wall ahead while gliding
 @export var wall_probe: float = 0.7
 @export var ocean_path: NodePath
@@ -127,6 +130,8 @@ var last_d_press := -1000.0
 @export var momentum_needed_to_swim: float = 5.0
 # momentum builds this fraction as fast when swimming forward w backward s builds at
 @export var forward_swim_gain_mult: float = 0.5
+# Swimming buildup only; walking and momentum loss use their existing rates.
+@export_range(0.05, 2.0, 0.05) var swim_momentum_gain_mult: float = 0.5
 
 # floor a dodge raises the momentum stat to see _dodge not the actual push
 @export var dodge_momentum: float = 4.5
@@ -218,7 +223,7 @@ var _balloon_damage := false
 			_apply_team_colors()
 
 @export_group("Lifeguard")
-# off duty by default on swaps blockbench_export for mesh lifeguard glb same rig animations
+# The lifeguard role changes abilities while keeping the same Blender character.
 @export var is_lifeguard: bool = false:
 	set(value):
 		value = value and Net.game_mode != Net.GameMode.ARCADE
@@ -446,6 +451,8 @@ func _ready() -> void:
 	physics_material_override = pm
 	if ocean_path:
 		_ocean = get_node_or_null(ocean_path)
+	if not _shallow_floor:
+		_shallow_floor = get_tree().get_first_node_in_group("shallow_floor")
 
 	# what side were on if the roster already knows the host assigns teams and
 	if _owner_peer > 0:
@@ -453,7 +460,7 @@ func _ready() -> void:
 		if assigned >= 0:
 			team = assigned
 
-	# kickboard rig stat buffs if is_lifeguard was baked on for this instance deferred to
+	# Apply role stats and prepare the character after spawn properties have arrived.
 	_apply_lifeguard_loadout()
 	if practice != null:
 		stamina = max_stamina_per_mode(Net.game_mode)
@@ -543,7 +550,7 @@ func _setup_remote_body() -> void:
 		net_water_wall(_wall_state[0], _wall_state[1], _wall_state[2])
 	if not _received_animation.is_empty():
 		_apply_replicated_animation()
-	elif _unconscious and _anim_player.has_animation("death"):
+	elif _unconscious and _anim_player and _anim_player.has_animation("death"):
 		_anim_player.play("death")
 		_anim_player.seek(_anim_player.get_animation("death").length, true)
 
@@ -573,6 +580,7 @@ func _process(delta: float) -> void:
 	# remote animations follow the owners clip and playback time
 	if ANIMATE_PLAYER and (_is_local() or not Net.is_online()):
 		_anim_change()
+	Appearance._align_swim_visual(self)
 	if practice != null:
 		return
 

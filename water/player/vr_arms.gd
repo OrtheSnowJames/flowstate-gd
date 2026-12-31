@@ -68,6 +68,7 @@ func _rebuild_arms() -> void:
 			continue
 		var source := _rig.find_child("larm" if i == 0 else "rarm", true, false) as Node3D
 		if not source:
+			_build_blender_arm(i)
 			continue
 		_original_arms.append(source)
 		var arm := source.duplicate(0) as Node3D
@@ -88,6 +89,48 @@ func _rebuild_arms() -> void:
 		var tip := bounds.get_center()
 		tip.y = bounds.end.y
 		arm.transform = Transform3D(basis, -(basis * tip))
+
+
+func _build_blender_arm(side: int) -> void:
+	var suffix := "_L" if side == 0 else "_R"
+	var upper := _rig.find_child("UpperArm" + suffix, true, false) as MeshInstance3D
+	var forearm := _rig.find_child("Forearm" + suffix, true, false) as MeshInstance3D
+	if not upper or not forearm or not upper.mesh or not forearm.mesh:
+		return
+	var rig_inverse := _rig.global_transform.affine_inverse()
+	var upper_center: Vector3 = (rig_inverse * upper.global_transform) * upper.get_aabb().get_center()
+	var forearm_center: Vector3 = (rig_inverse * forearm.global_transform) * forearm.get_aabb().get_center()
+	var direction := (forearm_center - upper_center).normalized()
+	if direction.is_zero_approx():
+		return
+	var arm := Node3D.new()
+	arm.name = "Arm"
+	_hands[side].add_child(arm)
+	var tip_distance := -INF
+	for part_name in ["UpperArm", "Elbow", "Forearm"]:
+		var source := _rig.find_child(part_name + suffix, true, false) as MeshInstance3D
+		if not source or not source.mesh:
+			continue
+		_original_arms.append(source)
+		# These meshes share the body's skeleton. Controller arms use their rest
+		# geometry so swimming poses cannot move them away from the tracked hands.
+		var copy := MeshInstance3D.new()
+		copy.name = source.name
+		copy.mesh = source.mesh
+		copy.skeleton = NodePath("")
+		copy.layers = _body_layers.get(source, source.layers)
+		copy.cast_shadow = source.cast_shadow
+		copy.material_override = source.material_override
+		copy.transform = rig_inverse * source.global_transform
+		arm.add_child(copy)
+		for surface in source.mesh.get_surface_count():
+			copy.set_surface_override_material(surface, source.get_surface_override_material(surface))
+			var vertices: PackedVector3Array = source.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+			for vertex in vertices:
+				tip_distance = maxf(tip_distance, direction.dot(copy.transform * vertex))
+	var tip := forearm_center + direction * (tip_distance - direction.dot(forearm_center))
+	var basis := Basis(Quaternion(direction, Vector3.FORWARD)).scaled(_rig.scale)
+	arm.transform = Transform3D(basis, -(basis * tip))
 
 
 func _before_draw() -> void:

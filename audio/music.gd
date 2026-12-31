@@ -41,7 +41,7 @@ func _update_track() -> void:
 	if scene.scene_file_path == "res://menu/menu.tscn" and _title_intro_pending:
 		return
 	var next_track: AudioStream = TITLE
-	if scene.scene_file_path == "res://water/ocean1.tscn":
+	if scene.scene_file_path == "res://water/ocean1.tscn" or scene.scene_file_path == "res://water/ocean2.tscn":
 		if not Net.is_online() or Net.couch_practice:
 			next_track = SOLO
 		elif Net.game_mode in [Net.GameMode.ARCADE, Net.GameMode.POOL_PARTY]:

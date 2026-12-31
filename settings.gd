@@ -1,11 +1,21 @@
 # persisted player tunable settings camera height angle and a d turning feel applied to
 extends Node
 
+signal ui_scale_changed
+
 const _SAVE_PATH := "user://settings.cfg"
 const _SECTION := "camera"
 const _ONLINE_SECTION := "online"
 const _PROFILE_SECTION := "profile"
 const FRAME_LIMITS := [30, 40, 50, 60, 90, 120, 144, 165, 240, 0]
+const UI_SCALE_MIN := 0.5
+const UI_SCALE_MAX := 1.0
+const UI_SCALE_STEP := 0.05
+
+var ui_scale: float = 1.0:
+	set(value):
+		ui_scale = clampf(value, UI_SCALE_MIN, UI_SCALE_MAX) if is_finite(value) else 1.0
+		ui_scale_changed.emit()
 
 var music_enabled := true
 var music_volume := 100
@@ -33,6 +43,7 @@ var turn_speed: float = 2.5
 var exponential_turn_sensitivity: bool = false
 # unix time until online connect is allowed again
 var online_penalty_until_unix: int = 0
+var night_mode: bool = false
 
 
 func _ready() -> void:
@@ -66,6 +77,7 @@ func load_settings() -> void:
 	music_volume = clampi(int(cfg.get_value("audio", "music_volume", 100)), 0, 100)
 	voice_volume = clampi(int(cfg.get_value("audio", "voice_volume", 100)), 0, 100)
 	frame_limit = int(cfg.get_value("graphics", "frame_limit", frame_limit))
+	ui_scale = float(cfg.get_value("graphics", "ui_scale", ui_scale))
 	show_movement_prompts = bool(cfg.get_value("gameplay", "show_movement_prompts", true))
 	camera_hover_height = cfg.get_value(_SECTION, "camera_hover_height", camera_hover_height)
 	camera_pitch_deg = cfg.get_value(_SECTION, "camera_pitch_deg", camera_pitch_deg)
@@ -78,6 +90,7 @@ func load_settings() -> void:
 	voice_configured = cfg.get_value("voice", "configured", false)
 	voice_enabled = cfg.get_value("voice", "enabled", false)
 	voice_device = cfg.get_value("voice", "device", "Default")
+	night_mode = cfg.get_value(_SECTION, "night_mode", night_mode)
 
 
 func save_settings() -> void:
@@ -87,7 +100,9 @@ func save_settings() -> void:
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "voice_volume", voice_volume)
 	cfg.set_value("graphics", "frame_limit", frame_limit)
+	cfg.set_value("graphics", "ui_scale", ui_scale)
 	cfg.set_value("gameplay", "show_movement_prompts", show_movement_prompts)
+	cfg.set_value(_SECTION, "night_mode", night_mode)
 	cfg.set_value(_SECTION, "camera_hover_height", camera_hover_height)
 	cfg.set_value(_SECTION, "camera_pitch_deg", camera_pitch_deg)
 	cfg.set_value(_SECTION, "turn_speed", turn_speed)

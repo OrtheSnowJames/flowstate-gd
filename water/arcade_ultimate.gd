@@ -19,7 +19,6 @@ var _pending_q := -1.0
 var _requested := false
 var _throw_armed := false
 var _shape := BoxShape3D.new()
-var _jump_pose: Animation
 
 
 func _ready() -> void:
@@ -194,8 +193,7 @@ func _sync_visuals() -> void:
 		player.linear_velocity = Vector3.ZERO
 		player.net_water_wall_stop()
 		var anim: AnimationPlayer = player._anim_player
-		if anim:
-			_add_jump_pose(player)
+		if anim and _add_jump_pose(player):
 			player._play_water_action_anim("jump_high")
 			anim.seek(anim.get_animation("jump_high").length, true)
 			anim.pause()
@@ -204,21 +202,28 @@ func _sync_visuals() -> void:
 	_update_visuals()
 
 
-func _add_jump_pose(player) -> void:
+func _add_jump_pose(player) -> bool:
 	var anim: AnimationPlayer = player._anim_player
+	if not anim:
+		return false
 	if anim.has_animation("jump_high"):
-		return
-	# the lifeguard shares the rig but has no jump clip
-	if _jump_pose == null:
-		var source: Node = player._CHARACTER_MESH.instantiate()
-		_jump_pose = source.get_node("AnimationPlayer").get_animation("jump_high").duplicate()
-		source.free()
+		return true
+	# Reuse only this avatar's tracks; other character rigs have different bones.
+	var pose: Animation
+	for clip in ["jump", "RESET", "idle", "swim_up", "swim"]:
+		if anim.has_animation(clip):
+			pose = anim.get_animation(clip).duplicate()
+			break
+	if not pose:
+		return false
+	pose.loop_mode = Animation.LOOP_NONE
 	var library := AnimationLibrary.new()
 	if anim.has_animation_library(""):
 		library = anim.get_animation_library("").duplicate()
 		anim.remove_animation_library("")
-	library.add_animation("jump_high", _jump_pose)
+	library.add_animation("jump_high", pose)
 	anim.add_animation_library("", library)
+	return true
 
 
 func _release_pose(id: int) -> void:

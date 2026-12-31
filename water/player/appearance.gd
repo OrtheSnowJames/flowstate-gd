@@ -28,14 +28,14 @@ static func _apply_lifeguard_loadout(player) -> void:
 
 static func _apply_mesh_for_lifeguard(player) -> void:
 	var old = player.get_node_or_null("blockbench_export")
-	if not (old and old.has_node("kickboard") == player.is_lifeguard):
+	# Solo play selects its only player as lifeguard. Both roles use the authored rig.
+	if not old or old.scene_file_path != player._CHARACTER_MESH.resource_path:
 		if old:
 			player.remove_child(old)
 			old.queue_free()
-		var mesh: Node3D = (player._LIFEGUARD_MESH if player.is_lifeguard else player._CHARACTER_MESH).instantiate()
+		var mesh: Node3D = player._CHARACTER_MESH.instantiate()
 		mesh.name = "blockbench_export"
-		# matches player tscns own baked transform for this node exactly both rigs were modeled
-		mesh.transform = Transform3D(Basis().scaled(Vector3.ONE * 0.5), Vector3(0.0, -1.0725327, 0.0))
+		mesh.transform = player._CHARACTER_TRANSFORM
 		player.add_child(mesh)
 		player._anim_player = player.get_node_or_null("blockbench_export/AnimationPlayer")
 		# _movement_anim_state tracks whats playing on a specific animationplayer instance a fresh one from the
@@ -59,14 +59,12 @@ static func _apply_team_colors(player) -> void:
 		for surface in mesh_inst.mesh.get_surface_count():
 			# read the material off the mesh resource never the active one get_active_material would resolve
 			var base = mesh_inst.mesh.surface_get_material(surface)
-			if not (base is StandardMaterial3D) or base.albedo_texture == null:
+			if not (base is StandardMaterial3D) or base.resource_name != "Swim Trunks Waistband":
 				continue
-			var tinted = player._tinted_texture(base.albedo_texture, color)
-			if tinted == null:
-				continue
-			var mat: StandardMaterial3D = base.duplicate()
-			mat.albedo_texture = tinted
-			mesh_inst.set_surface_override_material(surface, mat)
+			# The Blender character keeps its leaf print; its waistband identifies the team.
+			var waistband: StandardMaterial3D = base.duplicate()
+			waistband.albedo_color = color
+			mesh_inst.set_surface_override_material(surface, waistband)
 
 
 static func _mesh_instances_in(player, node: Node) -> Array[MeshInstance3D]:
@@ -109,8 +107,7 @@ static func _fix_animation_loop_modes(player) -> void:
 	if not player._anim_player:
 		return
 	var loop_names: Array[String] = ["water_wall", "walk"]
-	if not player.is_lifeguard:
-		loop_names += player._CHARACTER_LOOP_ANIMS
+	loop_names.append_array(player._CHARACTER_LOOP_ANIMS)
 	for anim_name in loop_names:
 		if player._anim_player.has_animation(anim_name):
 			player._anim_player.get_animation(anim_name).loop_mode = Animation.LOOP_LINEAR
@@ -147,6 +144,19 @@ static func play_anim(player, anim_state: AnimationState) -> void:
 	if player._movement_anim_state == anim_state:
 		return
 	player._movement_anim_state = anim_state
+	var clip: String = player.anim_name_to_string(anim_state)
+	if not player._anim_player.has_animation(clip):
+		# This rig currently authors only swim and swim_up. Hold an appropriate pose
+		# for other states until they have their own clips, including on remote peers.
+		var fallback := "swim" if anim_state == AnimationState.GLIDE else "RESET"
+		if not player._anim_player.has_animation(fallback):
+			fallback = "swim_up"
+		if player._anim_player.has_animation(fallback):
+			player._anim_player.speed_scale = 1.0
+			player._anim_player.play(fallback)
+			player._anim_player.seek(0.0, true)
+			player._anim_player.pause()
+		return
 	if anim_state == AnimationState.SWIM_UP:
 		# start it from the top at a sane rate _apply_swim_up_anim_speed called every frame from
 		player._anim_player.speed_scale = 1.0
@@ -155,7 +165,6 @@ static func play_anim(player, anim_state: AnimationState) -> void:
 	else:
 		# anything else runs at its authored rate speed_scale is a property of the whole
 		player._anim_player.speed_scale = 1.0
-		var clip: String = player.anim_name_to_string(anim_state)
 		if anim_state == AnimationState.HURDLE:
 			# fit the whole hurdle animation to the climb
 			player._anim_player.speed_scale = player._anim_player.get_animation(clip).length / maxf(player.hurdle_duration, 0.01)
@@ -228,6 +237,25 @@ static func _anim_change(player) -> void:
 			player.play_anim(AnimationState.HURDLE)
 		MovementState.CANNON_BALL:
 			player.play_anim(AnimationState.CANNON_BALL)
+
+
+static func _align_swim_visual(player) -> void:
+	if not player._anim_player:
+		return
+	var rig := player.get_node_or_null("blockbench_export") as Node3D
+	if not rig:
+		return
+	var correction := 0.0
+	match player._anim_player.assigned_animation:
+		"swim":
+			correction = 1.0
+		"swim_up":
+			var clip: Animation = player._anim_player.get_animation("swim_up")
+			if clip and clip.length > 0.0:
+				var progress: float = player._anim_player.current_animation_position / clip.length
+				# Preserve the leg push through frame 16; align during frames 16–24.
+				correction = smoothstep(2.0 / 3.0, 1.0, progress)
+	rig.rotation.y = deg_to_rad(player._SWIM_VISUAL_YAW_DEGREES) * correction
 
 
 static func _apply_swim_up_anim_speed(player) -> void:

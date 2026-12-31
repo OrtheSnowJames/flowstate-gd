@@ -1,12 +1,14 @@
 [gd_scene format=4 uid="uid://bqp3xw7mlvn2f"]
 
 [ext_resource type="Script" uid="uid://catnupgbgkmm3" path="res://water/player.gd" id="1_player"]
-[ext_resource type="PackedScene" uid="uid://cejd1ij7ylci0" path="res://mesh/character.glb" id="2_char"]
+[ext_resource type="PackedScene" uid="uid://bt2g0t2g72yl3" path="res://blender/basic_character.blend" id="2_char"]
 [ext_resource type="Script" path="res://water/match_synchronizer.gd" id="3_sync"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_nb2vx"]
+height = 2.2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bwgqs"]
+height = 2.2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
 properties/0/path = NodePath(".:replicated_transform")
@@ -99,7 +101,7 @@ spring_length = 3.2
 [node name="Camera3D" type="Camera3D" parent="CamPivot/SpringArm3D"]
 
 [node name="blockbench_export" parent="." instance=ExtResource("2_char")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -1.0725327, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, -0.9, 0)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 script = ExtResource("3_sync")

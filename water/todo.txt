@@ -14,9 +14,14 @@
 - hurdle on top of cube
 - much less jump height
 - publish flowstate 2 releases to flowstate gd repo
-- put all vr actions in the vr thing
+- put all vr actions in the vr thing: done
 	- still deny access if no openxr runtime found
 - day/night mode
 - lifeguard buoys
 - lighter and heavier classes
 - character customization
+- remove arcade and pool party mode
+- add capture the flag
+
+next objective:
+	make new character

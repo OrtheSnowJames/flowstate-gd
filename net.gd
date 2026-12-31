@@ -14,6 +14,7 @@ const SPECTATOR_DRONE := preload("res://water/spectator_drone.gd")
 # where connecting lands you a path rather than a preload menu lobby tscn instances
 const LOBBY_SCENE := "res://menu/lobby.tscn"
 const MENU_SCENE := "res://menu/menu.tscn"
+const ARENA_SCENE := "res://water/ocean2.tscn"
 const DISCONNECT_PENALTY_SECONDS := 5 * 60
 const DISCONNECT_WARNING := "Are you sure you want to disconnect? You will receive a penalty!"
 const GAME_IN_PROGRESS_MESSAGE := "Game in progress..."
@@ -709,7 +710,7 @@ func _leave_current_game_to_menu(immediate := false) -> void:
 	_leaving_game = false
 
 
-func black_screen_timeout() -> void:
+func black_screen_timeout(reason := "black screen exceeded 20 seconds") -> void:
 	if _load_timeout_closing:
 		return
 	if is_online():
@@ -717,7 +718,7 @@ func black_screen_timeout() -> void:
 			rpc("net_loading_aborted")
 		elif multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
 			rpc_id(1, "net_report_loading_timeout")
-	_recover_loading_timeout()
+	_recover_loading_timeout(reason)
 
 
 @rpc("any_peer", "reliable")
@@ -734,11 +735,11 @@ func net_loading_aborted() -> void:
 	_recover_loading_timeout()
 
 
-func _recover_loading_timeout() -> void:
+func _recover_loading_timeout(reason := "black screen exceeded 20 seconds") -> void:
 	if _load_timeout_closing:
 		return
 	_load_timeout_closing = true
-	push_warning("net: black screen exceeded 20 seconds ending session")
+	push_warning("net: %s; ending session" % reason)
 	Transition.reset_overlays()
 	get_tree().paused = false
 	# give the abort message a chance to leave before closing the peer
@@ -789,7 +790,10 @@ func _load_arena() -> void:
 	await Transition.fade_to_black()
 	if generation != _session_generation:
 		return
-	get_tree().change_scene_to_file("res://water/ocean1.tscn")
+	var error := get_tree().change_scene_to_file(ARENA_SCENE)
+	if error != OK:
+		black_screen_timeout("could not open arena: " + error_string(error))
+		return
 	# wait for the players node to genuinely exist rather than counting frames and hoping
 	var waited := 0.0
 	while _players_root() == null and waited < 10.0:
@@ -798,7 +802,10 @@ func _load_arena() -> void:
 			return
 		waited += get_process_delta_time()
 	if _players_root() == null:
-		push_error("net: arena never came up -- can't join the round")
+		black_screen_timeout("arena did not provide a Players node")
+		return
+	if not get_tree().current_scene.get_node_or_null("MultiplayerSpawner") is MultiplayerSpawner:
+		black_screen_timeout("arena did not provide a MultiplayerSpawner")
 		return
 	_apply_round_scoreboard_to_scene()
 	# the arena and with it players multiplayerspawner exists now so its safe for the
@@ -1312,6 +1319,9 @@ func spawn_position(id: int) -> Vector3:
 	if game_mode == GameMode.POOL_PARTY:
 		return party_spawn_position(id, team_of(id))
 	var team := team_of(id)
+	var authored_spawn := _team_spawn_root(team)
+	if authored_spawn:
+		return _team_marker_position(id, team, authored_spawn)
 	if team < 0:
 		# no team known solo play or a body spawned before the table arrived fall
 		var slot := absi(id) % MAX_PLAYERS
@@ -1328,13 +1338,40 @@ func spawn_position(id: int) -> Vector3:
 
 # which way the body belonging to id faces on spawn across the pool at
 func spawn_rotation_y(id: int) -> float:
+	var team := team_of(id)
+	var authored_spawn := _team_spawn_root(team)
+	if authored_spawn:
+		return authored_spawn.global_rotation.y
 	if game_mode == GameMode.POOL_PARTY:
 		return -PI * 0.5
-	var team := team_of(id)
 	if team < 0:
 		return 0.0
 	# red is on z and needs to face z toward blue pi blue is
 	return PI if team == PLAYER_SCRIPT.Team.RED else 0.0
+
+
+func _team_spawn_root(team: int) -> Node3D:
+	if team not in [PLAYER_SCRIPT.Team.RED, PLAYER_SCRIPT.Team.BLUE]:
+		return null
+	var scene := get_tree().current_scene
+	var path := "TeamSpawns/RedTeam" if team == PLAYER_SCRIPT.Team.RED else "TeamSpawns/BlueTeam"
+	return scene.get_node_or_null(path) as Node3D if scene else null
+
+
+func _team_marker_position(id: int, team: int, anchor: Node3D) -> Vector3:
+	var markers: Array[Marker3D] = []
+	for child in anchor.get_children():
+		if child is Marker3D and str(child.name).begins_with("Spawn"):
+			markers.append(child)
+	markers.sort_custom(func(a: Marker3D, b: Marker3D): return str(a.name) < str(b.name))
+	var mates := _peers_on_team(team)
+	var slot := maxi(mates.find(id), 0)
+	if markers.is_empty():
+		var offset := float(slot) - float(maxi(mates.size(), 1) - 1) * 0.5
+		return anchor.global_position + anchor.global_basis.x.normalized() * offset * _TEAM_SPAWN_SPACING
+	var row := floori(float(slot) / float(markers.size()))
+	return markers[slot % markers.size()].global_position \
+			+ anchor.global_basis.z.normalized() * float(row) * _TEAM_SPAWN_SPACING
 
 
 # every peer on team sorted so which slot am i is the same answer
@@ -1481,13 +1518,19 @@ func _start_spectating_current_round() -> void:
 	_spectator_mode = true
 	_spectator_from_faint = false
 	round_state = RoundState.PLAYING
-	get_tree().change_scene_to_file("res://water/ocean1.tscn")
+	var error := get_tree().change_scene_to_file(ARENA_SCENE)
+	if error != OK:
+		black_screen_timeout("could not open spectator arena: " + error_string(error))
+		return
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var waited := 0.0
 	while _players_root() == null and waited < 10.0:
 		await get_tree().process_frame
 		waited += get_process_delta_time()
+	if _players_root() == null:
+		black_screen_timeout("spectator arena did not provide a Players node")
+		return
 	_apply_round_scoreboard_to_scene()
 	_ensure_spectator_camera()
 	if is_online():
@@ -1549,6 +1592,9 @@ func pool_party() -> Node3D:
 
 
 func party_spawn_position(id: int, team: int) -> Vector3:
+	var authored_spawn := _team_spawn_root(team)
+	if authored_spawn:
+		return _team_marker_position(id, team, authored_spawn)
 	var mates := _peers_on_team(team)
 	var slot := maxi(mates.find(id), 0)
 	var scene := get_tree().current_scene

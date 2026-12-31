@@ -67,7 +67,7 @@ project/assembly_name="flowstate"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/deformablemesh/plugin.cfg", "res://addons/simplegrasstextured/plugin.cfg")
+enabled=PackedStringArray("res://addons/blender_material_baker/plugin.cfg", "res://addons/deformablemesh/plugin.cfg", "res://addons/simplegrasstextured/plugin.cfg")
 
 [input]
 

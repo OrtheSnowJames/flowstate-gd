@@ -7,3 +7,4 @@
 .export_presets.cfg
 /build/
 /tests/
+addons/blender_material_baker

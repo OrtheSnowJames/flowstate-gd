@@ -35,7 +35,9 @@ func _ready() -> void:
 	_bind_button("menu_video_back", _show_settings)
 	_bind_button("menu_audio_music", _toggle_music)
 	_bind_button("menu_audio_back", _show_settings)
+	_bind_button("menu_settings_night_mode", _set_night_mode)
 	_bind_slider("menu_settings_frame_limit", 0, _frame_limit_options().size() - 1, 1, _set_frame_limit)
+	_bind_slider("menu_settings_ui_scale", Settings.UI_SCALE_MIN, Settings.UI_SCALE_MAX, Settings.UI_SCALE_STEP, _set_ui_scale)
 	_bind_slider("menu_settings_camera_height", _CAMERA_HEIGHT_MIN, _CAMERA_HEIGHT_MAX, _CAMERA_HEIGHT_STEP, _set_camera_height)
 	_bind_slider("menu_settings_camera_angle", _CAMERA_ANGLE_MIN, _CAMERA_ANGLE_MAX, _CAMERA_ANGLE_STEP, _set_camera_angle)
 	_bind_slider("menu_settings_turn_speed", _TURN_SPEED_MIN, _TURN_SPEED_MAX, _TURN_SPEED_STEP, _set_turn_speed)
@@ -185,6 +187,7 @@ func _show_video_settings() -> void:
 	if frame_slider:
 		frame_slider.set_min_max_step(0, limits.size() - 1, 1)
 	_sync_slider("menu_settings_frame_limit", maxi(limits.find(Settings.effective_frame_limit()), 0), _frame_limit_text())
+	_sync_slider("menu_settings_ui_scale", Settings.ui_scale, "%d%%" % roundi(Settings.ui_scale * 100.0))
 	_sync_slider("menu_settings_camera_height", Settings.camera_hover_height, "%.1fm" % Settings.camera_hover_height)
 	_sync_slider("menu_settings_camera_angle", Settings.camera_pitch_deg, "%d°" % int(Settings.camera_pitch_deg))
 	_sync_slider("menu_settings_turn_speed", Settings.turn_speed, "%.1f" % Settings.turn_speed)
@@ -214,6 +217,12 @@ func _set_frame_limit(value: float) -> String:
 	Settings.frame_limit = limits[clampi(roundi(value), 0, limits.size() - 1)]
 	Settings.save_settings()
 	return _frame_limit_text()
+
+
+func _set_ui_scale(value: float) -> String:
+	Settings.ui_scale = value
+	Settings.save_settings()
+	return "%d%%" % roundi(Settings.ui_scale * 100.0)
 
 
 # opens the same modal the lobbys first join prompt uses pre filled with the
@@ -248,6 +257,10 @@ const _TURN_SPEED_MIN := 0.5
 const _TURN_SPEED_MAX := 6.0
 const _TURN_SPEED_STEP := 0.1
 
+func _set_night_mode() -> void:
+	Settings.night_mode = not Settings.night_mode # toggle
+	Settings.save_settings()
+	_set_control("menu_settings_night_mode", "button_text", "Night Mode: %s" % ("On" if Settings.night_mode else "Off"))
 
 func _set_camera_height(value: float) -> String:
 	Settings.camera_hover_height = clampf(value, _CAMERA_HEIGHT_MIN, _CAMERA_HEIGHT_MAX)

@@ -55,7 +55,7 @@ static func detect_dodge(player, now: float, event: InputEvent) -> void:
 static func _dodge_left(player) -> void:
 	if player._hurdling:
 		return
-	if player.ANIMATE_PLAYER:
+	if player.ANIMATE_PLAYER and player._anim_player and player._anim_player.has_animation("dodge_left"):
 		player._anim_player.play("dodge_left")
 		player._movement_anim_state = -1 # same reasoning as _play_water_action_anim
 	player._dodge(Vector3.LEFT)
@@ -64,7 +64,7 @@ static func _dodge_left(player) -> void:
 static func _dodge_right(player) -> void:
 	if player._hurdling:
 		return
-	if player.ANIMATE_PLAYER:
+	if player.ANIMATE_PLAYER and player._anim_player and player._anim_player.has_animation("dodge_right"):
 		player._anim_player.play("dodge_right")
 		player._movement_anim_state = -1
 	player._dodge(Vector3.RIGHT)
@@ -439,6 +439,7 @@ static func _swim(player, delta: float) -> void:
 	if input_dir.y != 0.0:
 		# during the swim up wind up pace it so momentum reaches the swim threshold
 		var gain_scale = player.forward_swim_gain_mult if input_dir.y < 0.0 else 1.0
+		gain_scale *= player.swim_momentum_gain_mult
 		# cached for _swim_up_time_remaining so the wind up animation is paced off the same stroke
 		player._swim_gain_scale = gain_scale
 		var swim_up_time = player._swim_up_animation_time()

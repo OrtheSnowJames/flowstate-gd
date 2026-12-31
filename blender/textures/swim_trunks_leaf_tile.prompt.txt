@@ -1,0 +1,3 @@
+Use case: stylized-concept.
+Asset type: square seamless repeating texture tile for a low-poly character's swim trunks.
+Create exactly one simple tropical green leaf motif, centered and gently tilted, on a perfectly uniform solid deep navy background. The leaf occupies about 60 percent of the tile height, with generous clean negative space on every side. Use a crisp flat illustrated style, a clear green silhouette, and modest lighter-green vein detail. The entire leaf and its short stem must fit inside the tile. All four edges must contain only the identical flat navy background color so the tile repeats seamlessly. Opaque image. No text, logos, extra leaves, shadows, gradients, fabric weave, folds, wrinkles, borders, or clothing mockup.

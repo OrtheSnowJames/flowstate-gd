@@ -14,6 +14,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 setting_name = "Frame Limit"
 
+[node name="UIScale" parent="." groups=["menu_settings_ui_scale"] instance=ExtResource("stepper")]
+layout_mode = 2
+size_flags_horizontal = 4
+setting_name = "Ocean2 UI Scale"
+amount_text = "100%"
+
 [node name="CameraHeight" parent="." unique_id=1841114296 groups=["menu_settings_camera_height"] instance=ExtResource("stepper")]
 layout_mode = 2
 size_flags_horizontal = 4
