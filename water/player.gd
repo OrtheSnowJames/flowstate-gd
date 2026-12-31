@@ -35,6 +35,7 @@ const SWIM_UP_ANIMATION_BASE_TIME := 0.5
 const _SWIM_UP_MIN_SPEED := 0.25
 const _SWIM_UP_MAX_SPEED := 4.0
 const DODGE_DOUBLE_TAP_TIME := 0.25
+const DODGE_WINDUP_TIME := 0.5
 const CONTROL_CAMERA := true
 const ANIMATE_PLAYER := true
 const DEBUG_IN_SHALLOW_WATER: bool = false
@@ -73,7 +74,7 @@ const _TEAM_COLORS: Dictionary = {
 const _TEAM_WHITE_CUTOFF = Appearance._TEAM_WHITE_CUTOFF
 
 # movement state clip names see anim_map that should genuinely loop loop_linear on mesh character
-const _CHARACTER_LOOP_ANIMS: Array[String] = ["idle", "tread", "swim", "glide", "walk", "jump"]
+const _CHARACTER_LOOP_ANIMS: Array[String] = ["idle", "tread", "swim", "glide", "walk", "jump", "fall"]
 
 # grace window for the backstroke forward stroke flip how long after last holding s
 const BACKSTROKE_FLIP_WINDOW := 0.25
@@ -258,6 +259,9 @@ var can_move: bool = true
 var _ocean: Node = null
 # counts down after a dodge jump until another one is allowed
 var _dodge_cooldown_timer: float = 0.0
+var _dodge_phase := Movement.DodgePhase.NONE
+var _dodge_direction := Vector3.ZERO
+var _dodge_push := Vector3.ZERO
 var _jump_cooldown_timer: float = 0.0
 var _hurdle_cooldown_timer: float = 0.0
 
@@ -275,7 +279,7 @@ var _cannon_ball_active := false
 var _water_power_cooldown_timer: float = 0.0
 var _water_attack_cooldown_timer: float = 0.0
 var _water_pelt_cooldown_timer: float = 0.0
-var _pelt_sequence := 0
+var _water_move_sequence := 0
 # how long a d has been continuously held resets the instant its released only
 var _turn_hold_time: float = 0.0
 
@@ -424,6 +428,9 @@ func _exit_tree() -> void:
 		_movement_prompt.queue_free()
 	if _ocean and _ocean.has_method("stop_water_wall"):
 		_ocean.stop_water_wall(self)
+
+func get_current_tree() -> SceneTree:
+	return get_tree()
 
 # true when this body is the one this game window drives reads input owns
 func _is_local() -> bool:
@@ -852,6 +859,7 @@ func _physics_process(delta: float) -> void:
 	if _hurdling or _cannon_ball_active:
 		return
 
+	Movement._update_dodge(self)
 	Combat.process_input(self, delta, submersion)
 
 	# wire the numbers up to the bar see the exported stamina_ knobs above

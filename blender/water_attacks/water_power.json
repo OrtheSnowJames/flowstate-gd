@@ -1,0 +1,287 @@
+{
+  "frames": 48,
+  "fps": 24,
+  "surface_z": 0,
+  "resolution": 80,
+  "mesh_scale": 2,
+  "time_scale": 1,
+  "domain": {
+    "location": [
+      0,
+      3.5,
+      1.25
+    ],
+    "size": [
+      4.5,
+      10.5,
+      5.5
+    ]
+  },
+  "pool": {
+    "location": [
+      0,
+      3.5,
+      -0.65
+    ],
+    "size": [
+      4.1,
+      10.1,
+      1.2
+    ]
+  },
+  "effectors": [
+    {
+      "name": "Hidden Power Driver 1",
+      "shape": "cube",
+      "size": [
+        0.9,
+        0.65,
+        1.4
+      ],
+      "velocity_factor": 1.6,
+      "subframes": 6,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -0.7,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 3,
+          "location": [
+            0,
+            0,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 15,
+          "location": [
+            0,
+            7,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "location": [
+            0,
+            7.8,
+            -1.9
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 48,
+          "location": [
+            0,
+            7.8,
+            -1.9
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hidden Power Driver 2",
+      "shape": "cube",
+      "size": [
+        0.9,
+        0.65,
+        1.4
+      ],
+      "velocity_factor": 1.6,
+      "subframes": 6,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -0.7,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 7,
+          "location": [
+            0,
+            0,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 19,
+          "location": [
+            0,
+            7,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 22,
+          "location": [
+            0,
+            7.8,
+            -1.9
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 48,
+          "location": [
+            0,
+            7.8,
+            -1.9
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hidden Power Driver 3",
+      "shape": "cube",
+      "size": [
+        0.9,
+        0.65,
+        1.4
+      ],
+      "velocity_factor": 1.6,
+      "subframes": 6,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -0.7,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 11,
+          "location": [
+            0,
+            0,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 23,
+          "location": [
+            0,
+            7,
+            -0.3
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 26,
+          "location": [
+            0,
+            7.8,
+            -1.9
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 48,
+          "location": [
+            0,
+            7.8,
+            -1.9
+          ],
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "location": [
+      9,
+      -10,
+      5.5
+    ],
+    "target": [
+      0,
+      3.1,
+      0.45
+    ],
+    "ortho_scale": 12.7
+  },
+  "target_triangles": 10000,
+  "reference_range": 7,
+  "surface_cut": 0.035,
+  "preview_frame": 16,
+  "forward_range": 7,
+  "render_samples": 32
+}

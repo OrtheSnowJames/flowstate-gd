@@ -38,10 +38,14 @@ static func _apply_mesh_for_lifeguard(player) -> void:
 		mesh.transform = player._CHARACTER_TRANSFORM
 		player.add_child(mesh)
 		player._anim_player = player.get_node_or_null("blockbench_export/AnimationPlayer")
+		player._dodge_phase = player.Movement.DodgePhase.NONE
 		# _movement_anim_state tracks whats playing on a specific animationplayer instance a fresh one from the
 		player._movement_anim_state = -1
 	# unconditional not just on the swapped branch above a freshly swapped animationplayer needs it
 	player._fix_animation_loop_modes()
+	var finished: Callable = player.Movement._after_dodge.bind(player)
+	if not player._anim_player.animation_finished.is_connected(finished):
+		player._anim_player.animation_finished.connect(finished)
 	# likewise unconditional a swapped in rig arrives with the untouched imported material on every
 	player._apply_team_colors()
 	if VR.immersive and player._owner_peer > 0 and player._is_local():
@@ -208,13 +212,23 @@ static func _anim_change(player) -> void:
 	# out cold the death animation holds on its last frame and nothing should take
 	if player._unconscious:
 		return
-
 	# water_wall looping and water_power water_attack hold on last frame are playing themselves directly see
 	if player._wall_anim_active:
 		return
 	if player._action_anim_lock_movement_state == player.movement_state:
 		return
 	player._action_anim_lock_movement_state = -1
+
+	if not player._hurdling and not player._cannon_ball_active:
+		var in_water: bool = player._ocean and player._ocean.overlaps_body(player) and player._submersion() > 0.0
+		if not in_water and not player.Movement._jump_support(player):
+			player._dodge_phase = player.Movement.DodgePhase.NONE
+			player.play_anim(AnimationState.FALL)
+			return
+
+	# Let a supported dodge finish before ordinary movement takes over.
+	if player._anim_player.is_playing() and player._anim_player.current_animation in ["dodge", "dodge_left"]:
+		return
 
 	match player.movement_state:
 		MovementState.IDLE:

@@ -320,12 +320,4 @@ Release exports additionally need release signing configured in the Meta Quest e
 Quest imports live in `.godot/quest-build/project`, separate from the PCVR cache; the first Quest export imports assets once.
 
 ## TODO:
-- Done: Diving board
-- Done: Voice chat
-- Done: Solo Play Sandbox
-- Done: "Fun" mode - water balloons, higher ground, otter pops and more fun I guess (I realize I made this game too competitive)
-- Allow quick time event to flip the inflatable and get people off the high ground.
-- Done? Untested, also only in alpha on my meta dashboard: VR couch parties with quest friends
-- Done: Fix bug where you can clip out of map
-- Done: Make stamina only start running out when you start moving
-- Done: Change readme picture to match new water
+[todo list](water/todo.txt)

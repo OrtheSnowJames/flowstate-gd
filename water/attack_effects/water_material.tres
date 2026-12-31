@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Baked attack water"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.16, 0.57, 0.76, 0.78)
+metallic_specular = 0.9
+roughness = 0.08

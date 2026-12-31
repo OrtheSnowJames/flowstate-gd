@@ -1,0 +1,18 @@
+{
+  "method": "Art-directed continuous water surfaces driven by two hidden solid effectors",
+  "frames": 48,
+  "fps": 24,
+  "reference_range": 0,
+  "loop_start_frame": 0,
+  "loop_end_frame": 47,
+  "runtime_scale": [
+    0.45,
+    1.4,
+    0.45
+  ],
+  "runtime_yaw_degrees": 90,
+  "preview_frame": 1,
+  "preview_end_frame": 48,
+  "generator": "build_water_wall.py",
+  "components": 2
+}

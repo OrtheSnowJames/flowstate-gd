@@ -30,6 +30,7 @@ enum AnimationState {
 	JUMP,
 	HURDLE,
 	CANNON_BALL,
+	FALL,
 }
 
 enum WaterMove { POWER, ATTACK, PELT, COUNTER }
@@ -47,4 +48,5 @@ const ANIM_MAP: Dictionary = {
 	AnimationState.JUMP: "jump",
 	AnimationState.HURDLE: "hurdle",
 	AnimationState.CANNON_BALL: "cannon_ball",
+	AnimationState.FALL: "fall",
 }

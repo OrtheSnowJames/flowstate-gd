@@ -2,6 +2,7 @@ extends RefCounted
 
 const Types = preload("res://water/player/types.gd")
 const MovementState = Types.MovementState
+enum DodgePhase { NONE, WINDUP, LAUNCHED }
 
 static func _integrate_forces(player, state: PhysicsDirectBodyState3D) -> void:
 	if not player._is_local() or not Net.is_online() or player.multiplayer.is_server() or player._unconscious or player.movement_locked:
@@ -53,25 +54,48 @@ static func detect_dodge(player, now: float, event: InputEvent) -> void:
 
 
 static func _dodge_left(player) -> void:
-	if player._hurdling:
-		return
-	if player.ANIMATE_PLAYER and player._anim_player and player._anim_player.has_animation("dodge_left"):
-		player._anim_player.play("dodge_left")
-		player._movement_anim_state = -1 # same reasoning as _play_water_action_anim
 	player._dodge(Vector3.LEFT)
 
 
 static func _dodge_right(player) -> void:
-	if player._hurdling:
-		return
-	if player.ANIMATE_PLAYER and player._anim_player and player._anim_player.has_animation("dodge_right"):
-		player._anim_player.play("dodge_right")
-		player._movement_anim_state = -1
 	player._dodge(Vector3.RIGHT)
 
 
+static func _dodge_anim(direction: Vector3, player) -> void:
+	var anim = "dodge" if direction == Vector3.RIGHT else "dodge_left"
+	player._anim_player.speed_scale = 1.0
+	player._movement_anim_state = -1
+	player._action_anim_lock_movement_state = -1
+	player._anim_player.play(anim)
+
+
+static func _update_dodge(player) -> void:
+	if player._dodge_phase == DodgePhase.NONE:
+		return
+	var anim: AnimationPlayer = player._anim_player
+	if anim.current_animation not in ["dodge", "dodge_left"]:
+		player._dodge_phase = DodgePhase.NONE
+		return
+	if player._dodge_phase == DodgePhase.WINDUP and anim.current_animation_position >= player.DODGE_WINDUP_TIME:
+		player._dodge_phase = DodgePhase.LAUNCHED
+		player.dir = player._dodge_direction
+		player.momentum = max(player.momentum, player.dodge_momentum, player.momentum_needed_to_swim)
+		player.apply_central_impulse(player._dodge_push)
+
+
+static func _after_dodge(anim_name: StringName, player) -> void:
+	var completed: bool = player._dodge_phase == DodgePhase.LAUNCHED and anim_name in ["dodge", "dodge_left"]
+	player._dodge_phase = DodgePhase.NONE
+	if not completed or player._unconscious or player._hurdling:
+		return
+	var angle = deg_to_rad(-90) if anim_name == "dodge" else deg_to_rad(90)
+	player.rotation.y += angle
+	player.movement_state = MovementState.SWIM
+	player._movement_anim_state = -1
+	player.play_anim(player.AnimationState.SWIM)
+
 static func _dodge(player, local_dir: Vector3) -> void:
-	if player._hurdling:
+	if player._hurdling or player._dodge_phase != DodgePhase.NONE:
 		return
 	if player.DEBUG_IN_SHALLOW_WATER:
 		print("dodge attempt: shallow=", player.in_shallow_end(), " submersion=", player._submersion(),
@@ -82,19 +106,18 @@ static func _dodge(player, local_dir: Vector3) -> void:
 		return
 	player.stamina -= player.stamina_expended_dodge
 	player._dodge_cooldown_timer = player.dodge_cooldown
+	player._dodge_phase = DodgePhase.WINDUP
 
-	# 1 momentum and direction clamped to momentum_needed_to_swim too not just dodge_momentum a dodge is
-	player.dir = (player.transform.basis * local_dir).normalized()
-	player.momentum = max(player.momentum, player.dodge_momentum, player.momentum_needed_to_swim)
-
-	# 2 impulse
+	# Keep the direction chosen at the button press while the animation winds up.
+	player._dodge_direction = (player.transform.basis * local_dir).normalized()
 	var right = VR.view_camera(player._camera).global_basis.x
 	if VR.immersive:
 		right.y = 0.0
 		right = right.normalized()
 	if local_dir == Vector3.LEFT:
 		right = -right
-	player.apply_central_impulse(right * player.dodge_impulse)
+	player._dodge_push = right * player.dodge_impulse
+	_dodge_anim(local_dir, player)
 
 static func _jump_support(player) -> bool:
 	return not _jump_surface(player).is_empty()
@@ -332,6 +355,8 @@ static func _submersion(player) -> float:
 
 
 static func in_shallow_end(player) -> bool:
+	if player.get_current_tree().current_scene.scene_file_path.get_file() == "ocean2.tscn":
+		return true
 	var water_y = player._water_height()
 	# not in the water at all nothing to be shallow in
 	if water_y <= player.global_position.y - player.body_half_height:

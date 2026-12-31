@@ -1,4 +1,4 @@
-extends "res://poolk/fluid_box.gd"
+extends "res://water/ocean_fluid_bridge.gd"
 
 
 func _build_collision() -> void:

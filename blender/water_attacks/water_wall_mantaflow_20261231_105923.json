@@ -1,0 +1,307 @@
+{
+  "frames": 72,
+  "fps": 24,
+  "surface_z": 0,
+  "resolution": 72,
+  "mesh_scale": 2,
+  "time_scale": 1,
+  "domain": {
+    "location": [
+      0,
+      0,
+      1.2
+    ],
+    "size": [
+      6,
+      5,
+      5.2
+    ]
+  },
+  "pool": {
+    "location": [
+      0,
+      0,
+      -0.65
+    ],
+    "size": [
+      5.6,
+      4.6,
+      1.2
+    ]
+  },
+  "effectors": [
+    {
+      "name": "Hidden Front Squeeze Paddle",
+      "shape": "cube",
+      "size": [
+        3.8,
+        0.45,
+        2.3
+      ],
+      "velocity_factor": 1,
+      "subframes": 6,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 4,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 10,
+          "location": [
+            0,
+            -0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 13,
+          "location": [
+            0,
+            -0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 22,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 28,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 34,
+          "location": [
+            0,
+            -0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 37,
+          "location": [
+            0,
+            -0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 46,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 52,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 58,
+          "location": [
+            0,
+            -0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 61,
+          "location": [
+            0,
+            -0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 70,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 72,
+          "location": [
+            0,
+            -1.4,
+            -0.35
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hidden Back Squeeze Paddle",
+      "shape": "cube",
+      "size": [
+        3.8,
+        0.45,
+        2.3
+      ],
+      "velocity_factor": 1,
+      "subframes": 6,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 4,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 10,
+          "location": [
+            0,
+            0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 13,
+          "location": [
+            0,
+            0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 22,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 28,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 34,
+          "location": [
+            0,
+            0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 37,
+          "location": [
+            0,
+            0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 46,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 52,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 58,
+          "location": [
+            0,
+            0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 61,
+          "location": [
+            0,
+            0.65,
+            -0.35
+          ]
+        },
+        {
+          "frame": 70,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        },
+        {
+          "frame": 72,
+          "location": [
+            0,
+            1.4,
+            -0.35
+          ]
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "location": [
+      -10,
+      -7,
+      4.2
+    ],
+    "target": [
+      0,
+      0,
+      0.6
+    ],
+    "ortho_scale": 10.428571428571429
+  },
+  "target_triangles": 10000,
+  "reference_range": 0,
+  "loop_start_frame": 24,
+  "loop_end_frame": 47,
+  "render_samples": 32,
+  "preview_frame": 15,
+  "preview_end_frame": 48,
+  "spray_sampling": 10,
+  "spray_size": 0.022,
+  "surface_cut": 0.035
+}

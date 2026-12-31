@@ -8,13 +8,8 @@ const WATER_COUNTER_DURATION := 1.0
 static func _cast_water_move(player, kind: WaterMove, origin: Vector3, aim: Vector3, strength: float) -> void:
 	if not player._is_local() or player._ocean == null or player._water_wall_up or Net.arcade.controls(player):
 		return
-	# resolve once so every peer consumes the same attack
-	var hit: Dictionary
-	if kind == WaterMove.PELT:
-		player._pelt_sequence += 1
-		hit = {"id": "%s_%d" % [player.name, player._pelt_sequence]}
-	else:
-		hit = player._ocean.resolve_wave_hit(origin, aim, strength, player, kind == WaterMove.ATTACK)
+	player._water_move_sequence += 1
+	var hit := {"id": "%s_%d_%d" % [player.name, Time.get_ticks_usec(), player._water_move_sequence]}
 	if Net.is_online():
 		# call_local so this covers us too no separate local call
 		player.rpc("net_cast_water_move", kind, origin, aim, strength, hit)
@@ -24,24 +19,23 @@ static func _cast_water_move(player, kind: WaterMove, origin: Vector3, aim: Vect
 
 static func net_cast_water_move(player, kind: WaterMove, origin: Vector3, aim: Vector3, strength: float,
 		hit: Dictionary = {}) -> void:
-	if player._ocean == null or player._water_wall_up or Net.arcade.ultimate.holding(player):
+	if player._ocean == null or Net.arcade.ultimate.holding(player):
 		return
-	# everyone draws the wave only the peer that cast it resolves what it hit
-	var apply_hits = player._is_local()
+	# Everyone draws the cast; the server resolves the first collision during travel.
 	# the damage range comes from this nodes own stats a lifeguards buffed water_power_damage_max water_attack_damage_max
 	match kind:
 		WaterMove.POWER, WaterMove.COUNTER:
 			if player._ocean.has_method("send_wave"):
-				player._ocean.send_wave(origin, aim, strength, player, apply_hits,
-						player.water_power_damage_min, player.water_power_damage_max, hit)
+				player._ocean.send_wave(origin, aim, strength, player,
+						player.water_power_damage_min, player.water_power_damage_max, str(hit.get("id", "")))
 			player._play_water_action_anim("water_power")
 			if kind == WaterMove.COUNTER:
 				player._water_counter_timer = WATER_COUNTER_DURATION
 				player.net_water_wall(origin + aim * 0.2, aim, 1.0)
 		WaterMove.ATTACK:
 			if player._ocean.has_method("send_attack_wave"):
-				player._ocean.send_attack_wave(origin, aim, strength, player, apply_hits,
-						player.water_attack_damage_min, player.water_attack_damage_max, hit)
+				player._ocean.send_attack_wave(origin, aim, strength, player,
+						player.water_attack_damage_min, player.water_attack_damage_max, str(hit.get("id", "")))
 			player._play_water_action_anim("water_attack")
 		WaterMove.PELT:
 			player._ocean.send_water_pelt(origin, aim, player, str(hit.get("id", "")))

@@ -3,6 +3,7 @@ extends Node3D
 const SPEED := 30.0
 const RANGE := 30.0
 const BUBBLE_SHADER := preload("res://water/bubble_beam.gdshader")
+const Collision := preload("res://water/projectile_collision.gd")
 
 var key := ""
 var origin := Vector3.ZERO
@@ -11,9 +12,11 @@ var travelled := 0.0
 var caster_path := NodePath()
 var simulate_hits := false
 var _bubbles: MultiMesh
+var _collision_shape := SphereShape3D.new()
 
 
 func _ready() -> void:
+	_collision_shape.radius = 0.16
 	global_position = origin + direction * travelled
 	look_at(global_position + direction, Vector3.RIGHT if absf(direction.y) > 0.98 else Vector3.UP)
 	var material := ShaderMaterial.new()
@@ -46,12 +49,10 @@ func _physics_process(delta: float) -> void:
 	var step := minf(SPEED * delta, RANGE - travelled)
 	var next := global_position + direction * step
 	if simulate_hits:
-		var query := PhysicsRayQueryParameters3D.create(global_position, next, 1)
-		var caster := get_node_or_null(caster_path) as CollisionObject3D
-		if caster:
-			query.exclude = [caster.get_rid()]
-		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		var hit := Collision.trace(get_world_3d().direct_space_state, global_position, next,
+			_collision_shape, get_parent().projectile_exclusions(caster_path))
 		if not hit.is_empty():
+			global_position = hit.position
 			get_parent().finish_pelt(key, hit.collider)
 			return
 	travelled += step
