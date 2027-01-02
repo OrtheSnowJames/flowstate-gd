@@ -858,7 +858,9 @@ func _begin_round() -> void:
 	if is_online():
 		rpc("net_countdown")
 	else:
+		# solo play
 		net_countdown()
+		pass
 
 
 # everyone hold the bodies still count in then hand control over driven by one

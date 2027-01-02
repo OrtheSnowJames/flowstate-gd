@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://dgjxvuf60qsef"]
+
+[ext_resource type="PackedScene" uid="uid://uarc1b4ao3bs" path="res://menu/components/button.tscn" id="button"]
+[ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="font"]
+[ext_resource type="Script" uid="uid://bebtdsem3udu2" path="res://menu/pages/character.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.06, 0.08, 0.07, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.39, 0.29, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_colors"]
+
+[node name="Character" type="HBoxContainer" unique_id=443743759]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+script = ExtResource("script")
+
+[node name="Preview" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 6
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Options" type="VBoxContainer" parent="Panel" unique_id=1331582165]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Panel/Options"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+text = "Character"
+horizontal_alignment = 1
+
+[node name="Style" type="VBoxContainer" parent="Panel/Options" unique_id=1390245796]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Panel/Options/Style" unique_id=1581352898]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Hairstyle"
+
+[node name="Choice" type="OptionButton" parent="Panel/Options/Style" unique_id=919854367]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+
+[node name="Color" type="VBoxContainer" parent="Panel/Options" unique_id=886479731]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Panel/Options/Color" unique_id=1504394463]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Color"
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Options/Color" unique_id=1303570445]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Brown" type="Button" parent="Panel/Options/Color/Buttons" unique_id=721528422]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+toggle_mode = true
+button_group = SubResource("ButtonGroup_colors")
+text = "Brown"
+
+[node name="Blond" type="Button" parent="Panel/Options/Color/Buttons" unique_id=315829193]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+toggle_mode = true
+button_group = SubResource("ButtonGroup_colors")
+text = "Blond"
+
+[node name="Turn" type="HBoxContainer" parent="Panel/Options" unique_id=1713231981]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="Left" type="Button" parent="Panel/Options/Turn" unique_id=1180708380]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+tooltip_text = "Turn left"
+theme_override_font_sizes/font_size = 24
+text = "‹"
+
+[node name="Hint" type="Label" parent="Panel/Options/Turn" unique_id=1375649497]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Drag to turn"
+
+[node name="Right" type="Button" parent="Panel/Options/Turn" unique_id=1246642114]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+tooltip_text = "Turn right"
+theme_override_font_sizes/font_size = 24
+text = "›"
+
+[node name="Back" parent="Panel/Options" unique_id=801941175 groups=["menu_character_back"] instance=ExtResource("button")]
+layout_mode = 2
+size_flags_horizontal = 4
+button_text = "Back"

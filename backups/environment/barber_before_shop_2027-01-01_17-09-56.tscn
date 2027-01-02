@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://gosqp7wyjpb5"]
+
+[ext_resource type="Texture2D" uid="uid://lwxj8kenskgx" path="res://img/square_brick_floor_diff_1k.jpg" id="1_yrvjw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fes4q"]
+albedo_color = Color(0.38359725, 0.38359725, 0.38359722, 1)
+albedo_texture = ExtResource("1_yrvjw")
+uv1_scale = Vector3(5, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d36a7"]
+size = Vector3(10, 0, 10)
+
+[node name="Barber" type="Node3D" unique_id=894431558]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1663484033]
+material_override = SubResource("StandardMaterial3D_fes4q")
+mesh = SubResource("BoxMesh_d36a7")

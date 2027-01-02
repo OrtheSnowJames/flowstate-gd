@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dgpqc2uyer2tm"]
+
+[ext_resource type="PackedScene" uid="uid://dh1pw37k7seso" path="res://blender/scoreboard_2.blend" id="1_2uvkq"]
+[ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="2_f6y6d"]
+[ext_resource type="Texture2D" uid="uid://do10jd371xtnw" path="res://img/svg/slider_thinger.svg" id="3_xalck"]
+[ext_resource type="Texture2D" uid="uid://caw6eosu6n3ug" path="res://img/svg/advertisement.png" id="4_go3i7"]
+[ext_resource type="Texture2D" uid="uid://uqfduxx84fnx" path="res://img/svg/advertisement.svg" id="4_ojp7l"]
+[ext_resource type="Shader" uid="uid://c7kmo0fumfq5a" path="res://shaders/tint_except_white.gdshader" id="4_xalck"]
+[ext_resource type="Texture2D" uid="uid://bmoyjc4ceyloy" path="res://img/svg/button.svg" id="5_ojp7l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_86iey"]
+albedo_texture = ExtResource("4_go3i7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_go3i7"]
+resource_local_to_scene = true
+shader = ExtResource("4_xalck")
+shader_parameter/tint_color = Color(0.8666667, 0.33333334, 0.42745098, 1)
+shader_parameter/white_tolerance = 0.0110000005225
+
+[node name="Scoreboard2" type="Node3D" unique_id=1444004383]
+
+[node name="scoreboard_2" parent="." unique_id=553188070 instance=ExtResource("1_2uvkq")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="SCORE" type="Label3D" parent="." unique_id=1429775288]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5988007, 4.972184, -1.0476813)
+modulate = Color(0.26839805, 0.26839802, 0.26839802, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "Remaining"
+font = ExtResource("2_f6y6d")
+font_size = 100
+
+[node name="red_remaining" type="Label3D" parent="." unique_id=518006636]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.62218505, 2.5191312, 1.2372694)
+outline_modulate = Color(1, 1, 1, 1)
+text = "100"
+font = ExtResource("2_f6y6d")
+font_size = 100
+
+[node name="blue_remaining" type="Label3D" parent="." unique_id=1488355224]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.61890084, 2.5191312, -4.4868298)
+outline_modulate = Color(1, 1, 1, 1)
+text = "100"
+font = ExtResource("2_f6y6d")
+font_size = 100
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2071284761]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.51098275, 4.7200866, -1.4640439)
+texture = ExtResource("3_xalck")
+
+[node name="ad" type="Sprite3D" parent="." unique_id=945798903]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 0.77263784, 3.5392094, -1.0511866)
+visible = false
+material_override = SubResource("StandardMaterial3D_86iey")
+texture = ExtResource("4_ojp7l")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=245981301]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0.51098275, 2.707385, 1.1931725)
+material_overlay = SubResource("ShaderMaterial_go3i7")
+modulate = Color(1, 0, 0.27450982, 1)
+texture = ExtResource("5_ojp7l")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=1539545716]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0.51098275, 2.717544, -4.593374)
+material_overlay = SubResource("ShaderMaterial_go3i7")
+modulate = Color(0.04670778, 0.1622782, 0.23864049, 1)
+texture = ExtResource("5_ojp7l")

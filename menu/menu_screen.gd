@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+signal page_changed(page_name: String)
+
 var current_page := ""
 var _transition: Tween
 
@@ -21,3 +23,4 @@ func show_page(page_name: String) -> void:
 	_transition.tween_property(page, "modulate:a", 1.0, 0.25)
 	if get_parent() is ScrollContainer:
 		get_parent().set_deferred("scroll_vertical", 0)
+	page_changed.emit(page_name)

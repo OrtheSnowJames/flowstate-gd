@@ -210,6 +210,7 @@ func start_water_wall(origin: Vector3, direction: Vector3, strength: float = 1.0
 		return
 	var wall := _AttackEffect.new()
 	wall.clip = clip
+	wall.playback_speed = 4.0
 	wall.loop = true
 	wall.scale = Vector3(1.0, 5.0, 1.0) * strength
 	wall.age = clip.loop_start_frame / clip.fps

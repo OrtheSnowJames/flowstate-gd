@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://jk2ojne7mq6c" path="res://img/svg/mic.svg" id="7_wwher"]
 [ext_resource type="FontFile" uid="uid://ccqkk80t14i6o" path="res://IntroRust-Base.otf" id="8_f7xdu"]
 [ext_resource type="Texture2D" uid="uid://bksqpagea53qd" path="res://img/arrow.png" id="9_pn5qe"]
+[ext_resource type="Texture2D" uid="uid://cjmcsc4gaeae7" path="res://img/svg/video_cam.svg" id="10_54y1r"]
+[ext_resource type="Texture2D" uid="uid://dbp5sb11sn4y2" path="res://img/svg/night_moon.png" id="11_xt1gn"]
 [ext_resource type="PackedScene" uid="uid://uarc1b4ao3bs" path="res://menu/components/button.tscn" id="button"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5orhm"]
@@ -16,7 +18,50 @@ shader = ExtResource("2_x3lvv")
 shader_parameter/tint_color = Color(0.92686975, 0.45525265, 0.6426963, 1)
 shader_parameter/white_tolerance = 0.010000000475
 
+[sub_resource type="Shader" id="Shader_xt1gn"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+// Exposes a color picker in the Inspector
+uniform vec4 tint_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float white_tolerance : hint_range(0.0, 0.2) = 0.01;
+
+void fragment() {
+	float dist_from_white = distance(COLOR.rgb, vec3(1.0));
+	if (dist_from_white > white_tolerance) {
+		vec4 pixel = texture(TEXTURE, UV);
+
+	    if (pixel.a > 0.0) {
+			float brightness = max(pixel.r, max(pixel.g, pixel.b));
+
+			bool is_black = brightness < 0.2;
+
+			bool is_grey = (
+			    abs(pixel.r - pixel.g) < 0.03 &&
+			    abs(pixel.g - pixel.b) < 0.03
+			);
+
+			if (!is_grey && !is_black) {
+				COLOR = tint_color;
+			}
+	    } 
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rpdry"]
+resource_local_to_scene = true
+shader = SubResource("Shader_xt1gn")
+shader_parameter/tint_color = Color(0.5279025, 0.67989206, 0.57405025, 1)
+shader_parameter/white_tolerance = 0.010000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lbmui"]
+resource_local_to_scene = true
+shader = SubResource("Shader_xt1gn")
+shader_parameter/tint_color = Color(0.11541269, 0.10206211, 0.099670686, 1)
+shader_parameter/white_tolerance = 0.010000000475
+
 [node name="Settings" type="Control" unique_id=1907758737]
+custom_minimum_size = Vector2(0, 752)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 794.0
@@ -40,15 +85,6 @@ offset_top = 118.0
 offset_right = 726.0
 offset_bottom = 218.0
 size_flags_horizontal = 4
-
-[node name="Video" parent="Categories" unique_id=1483370536 groups=["menu_settings_video"] instance=ExtResource("button")]
-layout_mode = 0
-offset_left = 475.0
-offset_top = 50.0
-offset_right = 795.0
-offset_bottom = 150.0
-size_flags_horizontal = 4
-button_text = "Video"
 
 [node name="Audio" type="TextureButton" parent="Categories" unique_id=569595049 groups=["menu_settings_audio"]]
 material = SubResource("ShaderMaterial_5orhm")
@@ -74,18 +110,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Mic" type="Sprite2D" parent="Categories/Audio/Content" unique_id=617665811]
-position = Vector2(528, 615)
-rotation = -0.37350047
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("7_wwher")
-
 [node name="WaveClip" type="Polygon2D" parent="Categories/Audio/Content" unique_id=292887011]
 clip_children = 1
 position = Vector2(0, -1.7969408)
 antialiased = true
-texture = ExtResource("7_wwher")
 polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
+
+[node name="Mic" type="Sprite2D" parent="Categories/Audio/Content/WaveClip" unique_id=617665811]
+position = Vector2(540, 653.7969)
+rotation = -0.37350044
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_wwher")
 
 [node name="Label" type="Label" parent="Categories/Audio/Content" unique_id=696147120]
 layout_mode = 1
@@ -116,16 +151,140 @@ scale = Vector2(1.3227273, 1.295345)
 mouse_filter = 2
 texture = ExtResource("9_pn5qe")
 
-[node name="Prompts2" parent="." unique_id=755197354 groups=["menu_settings_night_mode"] instance=ExtResource("button")]
-custom_minimum_size = Vector2(468, 100)
+[node name="Video" type="TextureButton" parent="Categories" unique_id=1058234147 groups=["menu_settings_video"]]
+material = SubResource("ShaderMaterial_rpdry")
 layout_mode = 0
-offset_left = 628.0
-offset_top = 31.0
-offset_right = 1096.0
-offset_bottom = 131.0
-pivot_offset = Vector2(234, 50)
-size_flags_horizontal = 4
-button_text = "Night Mode: Off"
+offset_left = 400.0
+offset_top = -196.0
+offset_right = 1194.0
+offset_bottom = 927.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_54y1r")
+texture_pressed = ExtResource("4_xt1gn")
+texture_hover = ExtResource("5_rpdry")
+script = ExtResource("6_lbmui")
+hover_offset = Vector2(-0.023380425, 0.016428586)
+pressed_offset = Vector2(-0.029112095, 0.03809879)
+
+[node name="Content" type="Control" parent="Categories/Video" unique_id=2029259357 groups=["menu_settings_video"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Categories/Video/Content" unique_id=1313084763]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.65985
+offset_top = -17.02295
+offset_right = -11.659851
+offset_bottom = 14.977051
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3252695, 2.3252695)
+pivot_offset = Vector2(68.5, -37)
+theme_override_fonts/font = ExtResource("8_f7xdu")
+theme_override_font_sizes/font_size = 26
+text = "Video"
+
+[node name="Arrow" type="TextureRect" parent="Categories/Video/Content" unique_id=2011676344]
+layout_mode = 0
+offset_left = 155.65916
+offset_top = 486.97467
+offset_right = 255.65918
+offset_bottom = 586.9747
+scale = Vector2(1.3227273, 1.295345)
+mouse_filter = 2
+texture = ExtResource("9_pn5qe")
+
+[node name="WaveClip" type="Polygon2D" parent="Categories/Video/Content" unique_id=128074479]
+clip_children = 1
+position = Vector2(0, -1.7969408)
+antialiased = true
+polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
+
+[node name="Waves" type="Sprite2D" parent="Categories/Video/Content/WaveClip" unique_id=1262525175]
+position = Vector2(564.7634, 720.5786)
+rotation = -0.31066862
+scale = Vector2(0.756821, 0.5463572)
+texture = ExtResource("10_54y1r")
+
+[node name="Night Mode" type="TextureButton" parent="Categories" unique_id=980780795 groups=["menu_settings_night_mode"]]
+material = SubResource("ShaderMaterial_lbmui")
+layout_mode = 0
+offset_left = 623.0
+offset_top = 14.000046
+offset_right = 1417.0
+offset_bottom = 1137.0
+scale = Vector2(0.50109476, 0.55649716)
+texture_normal = ExtResource("3_54y1r")
+texture_pressed = ExtResource("4_xt1gn")
+texture_hover = ExtResource("5_rpdry")
+script = ExtResource("6_lbmui")
+hover_offset = Vector2(-0.023380425, 0.016428586)
+pressed_offset = Vector2(-0.029112095, 0.03809879)
+
+[node name="Content" type="Control" parent="Categories/Night Mode" unique_id=1431178594 groups=["menu_settings_video"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Arrow" type="TextureRect" parent="Categories/Night Mode/Content" unique_id=1349331574]
+layout_mode = 0
+offset_left = 155.65916
+offset_top = 486.97467
+offset_right = 255.65918
+offset_bottom = 586.9747
+scale = Vector2(1.3227273, 1.295345)
+mouse_filter = 2
+texture = ExtResource("9_pn5qe")
+
+[node name="WaveClip" type="Polygon2D" parent="Categories/Night Mode/Content" unique_id=1065329797]
+clip_children = 1
+position = Vector2(0, -1.7969408)
+antialiased = true
+polygon = PackedVector2Array(574.87415, 468.95056, 589.90985, 470.05746, 604.6883, 473.35928, 618.9566, 478.79947, 632.4707, 486.285, 644.99927, 495.68774, 656.32794, 506.84683, 666.26294, 519.57135, 674.6343, 533.64355, 681.29865, 548.82263, 686.1421, 564.849, 689.0817, 581.44824, 690.0672, 598.33655, 689.0817, 615.2248, 686.1421, 631.8241, 681.29865, 647.8504, 674.6343, 663.0295, 666.26294, 677.1017, 656.32794, 689.82623, 644.99927, 700.9853, 632.4707, 710.38806, 618.9566, 717.87354, 604.6883, 723.3138, 589.90985, 726.61554, 574.87415, 727.7225, 261.62823, 727.7864, 246.59251, 726.67944, 231.81406, 723.3777, 217.54575, 717.93744, 204.03168, 710.45197, 191.50311, 701.0492, 180.17442, 689.89014, 170.23941, 677.1656, 161.86809, 663.0934, 155.2037, 647.9143, 150.36026, 631.888, 147.42064, 615.2887, 146.43515, 598.4004, 147.42064, 581.51215, 150.36026, 564.91284, 155.2037, 548.88654, 161.86809, 533.70746, 170.23941, 519.63525, 180.17442, 506.91074, 191.50311, 495.75162, 204.03168, 486.34888, 217.54575, 478.86337, 231.81406, 473.4232, 246.59251, 470.12137, 261.62823, 469.01447)
+
+[node name="NightMoon" type="Sprite2D" parent="Categories/Night Mode/Content/WaveClip" unique_id=623274772]
+position = Vector2(478.95126, 691.82733)
+scale = Vector2(0.5, 0.45)
+texture = ExtResource("11_xt1gn")
+
+[node name="LabelSpace" type="Control" parent="Categories/Night Mode/Content" unique_id=1842358999]
+anchors_preset = 0
+offset_top = -1.7969666
+offset_right = 40.0
+offset_bottom = 38.203033
+
+[node name="Label" type="Label" parent="Categories/Night Mode/Content/LabelSpace" unique_id=309469813 groups=["menu_settings_night_mode_label"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 257.39252
+offset_top = 515.4923
+offset_right = 481.39252
+offset_bottom = 547.4923
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3252695, 2.3252695)
+pivot_offset = Vector2(68.5, -37)
+theme_override_fonts/font = ExtResource("8_f7xdu")
+theme_override_font_sizes/font_size = 23
+text = "Night Mode: Off"
 
 [node name="Prompts" parent="." unique_id=1122843228 groups=["menu_settings_prompts"] instance=ExtResource("button")]
 custom_minimum_size = Vector2(468, 100)
@@ -138,11 +297,20 @@ pivot_offset = Vector2(234, 50)
 size_flags_horizontal = 4
 button_text = "Gameplay Prompts: On"
 
-[node name="Back" parent="." unique_id=393735834 groups=["menu_settings_back"] instance=ExtResource("button")]
+[node name="Character" parent="." groups=["menu_settings_character"] instance=ExtResource("button")]
 layout_mode = 0
 offset_left = 230.0
 offset_top = 507.0
 offset_right = 550.0
 offset_bottom = 607.0
+size_flags_horizontal = 4
+button_text = "Character"
+
+[node name="Back" parent="." unique_id=393735834 groups=["menu_settings_back"] instance=ExtResource("button")]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 627.0
+offset_right = 550.0
+offset_bottom = 727.0
 size_flags_horizontal = 4
 button_text = "Back"

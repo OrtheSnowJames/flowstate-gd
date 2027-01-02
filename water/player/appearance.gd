@@ -48,6 +48,7 @@ static func _apply_mesh_for_lifeguard(player) -> void:
 		player._anim_player.animation_finished.connect(finished)
 	# likewise unconditional a swapped in rig arrives with the untouched imported material on every
 	player._apply_team_colors()
+	player._apply_hairstyle()
 	if VR.immersive and player._owner_peer > 0 and player._is_local():
 		player.get_node("blockbench_export").hide()
 

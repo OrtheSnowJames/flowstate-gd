@@ -7,6 +7,7 @@ const _SAVE_PATH := "user://settings.cfg"
 const _SECTION := "camera"
 const _ONLINE_SECTION := "online"
 const _PROFILE_SECTION := "profile"
+const Hairstyles := preload("res://water/player/hairstyles.gd")
 const FRAME_LIMITS := [30, 40, 50, 60, 90, 120, 144, 165, 240, 0]
 const UI_SCALE_MIN := 0.5
 const UI_SCALE_MAX := 1.0
@@ -29,6 +30,8 @@ var frame_limit := 0:
 
 # display name shown to other players the lobbys player list everyone and a floating
 var player_name: String = ""
+var hair_style := 0
+var hair_color := 0
 var voice_configured := false
 var voice_enabled := false
 var voice_device := "Default"
@@ -87,6 +90,8 @@ func load_settings() -> void:
 	online_penalty_until_unix = cfg.get_value(
 		_ONLINE_SECTION, "online_penalty_until_unix", online_penalty_until_unix)
 	player_name = cfg.get_value(_PROFILE_SECTION, "player_name", player_name)
+	hair_style = clampi(int(cfg.get_value(_PROFILE_SECTION, "hair_style", hair_style)), 0, Hairstyles.STYLE_NAMES.size() - 1)
+	hair_color = clampi(int(cfg.get_value(_PROFILE_SECTION, "hair_color", hair_color)), 0, Hairstyles.COLOR_NAMES.size() - 1)
 	voice_configured = cfg.get_value("voice", "configured", false)
 	voice_enabled = cfg.get_value("voice", "enabled", false)
 	voice_device = cfg.get_value("voice", "device", "Default")
@@ -109,6 +114,8 @@ func save_settings() -> void:
 	cfg.set_value(_SECTION, "exponential_turn_sensitivity", exponential_turn_sensitivity)
 	cfg.set_value(_ONLINE_SECTION, "online_penalty_until_unix", online_penalty_until_unix)
 	cfg.set_value(_PROFILE_SECTION, "player_name", player_name)
+	cfg.set_value(_PROFILE_SECTION, "hair_style", hair_style)
+	cfg.set_value(_PROFILE_SECTION, "hair_color", hair_color)
 	cfg.set_value("voice", "configured", voice_configured)
 	cfg.set_value("voice", "enabled", voice_enabled)
 	cfg.set_value("voice", "device", voice_device)
@@ -119,6 +126,8 @@ func save_settings() -> void:
 
 # pushes these values onto a player bodys matching exports only makes sense for the
 func apply_to(player: Node) -> void:
+	player.hair_style = hair_style
+	player.hair_color = hair_color
 	player.camera_hover_height = camera_hover_height
 	player.default_camera_pitch_deg = camera_pitch_deg
 	player.turn_speed = turn_speed

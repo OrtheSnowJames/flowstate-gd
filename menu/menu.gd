@@ -5,10 +5,21 @@ const NAME_PROMPT := preload("res://menu/dialogs/name_prompt.tscn")
 const SERVER_PROMPT := preload("res://menu/dialogs/server_prompt.tscn")
 
 @onready var _menu_screen: Control = $UI/MenuScroll/MenuScreen
+@onready var _camera: Camera3D = $Camera3D
+@onready var _barber: Node3D = $Main/BarberShop
+var _overview_transform: Transform3D
+var _overview_fov: float
+var _camera_transition: Tween
+var _in_barber := false
 var _couch_guest := false
 
 
 func _ready() -> void:
+	_overview_transform = _camera.global_transform
+	_overview_fov = _camera.fov
+	_menu_screen.page_changed.connect(_on_menu_page_changed)
+	_menu_screen.get_node("Character").appearance_changed.connect(_barber.refresh_appearance)
+	_menu_screen.get_node("Character").turn_requested.connect(_barber.turn_customer)
 	_bind_button("menu_root_play", _show_play)
 	_bind_button("menu_root_settings", _show_settings)
 	_bind_button("menu_root_enter_vr", _open_vr)
@@ -29,6 +40,8 @@ func _ready() -> void:
 	_bind_button("menu_settings_name_voice", _on_edit_name)
 	_bind_button("menu_settings_audio", _show_audio_settings)
 	_bind_button("menu_settings_video", _show_video_settings)
+	_bind_button("menu_settings_character", _show_character_settings)
+	_bind_button("menu_character_back", _show_settings)
 	_bind_button("menu_settings_prompts", _toggle_movement_prompts)
 	_bind_button("menu_settings_exponential", _toggle_exponential_sensitivity)
 	_bind_button("menu_settings_back", _show_root)
@@ -52,6 +65,8 @@ func _ready() -> void:
 	_show_root()
 	CouchParty.changed.connect(_refresh_couch_guest)
 	_refresh_couch_guest()
+
+	$Main.hide_night = not Settings.night_mode
 
 
 func _menu_control(group: StringName) -> Control:
@@ -94,8 +109,27 @@ func _refresh_couch_guest() -> void:
 	_couch_guest = guest
 	$UI/MenuScroll.visible = not guest
 	$UI/GuestMenu.visible = guest
-	if not guest:
-		_show_root()
+	_show_root()
+
+
+func _on_menu_page_changed(page_name: String) -> void:
+	var entering := page_name == "Character"
+	if entering == _in_barber:
+		return
+	_in_barber = entering
+	if _camera_transition:
+		_camera_transition.kill()
+	_camera_transition = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	if entering:
+		_barber.show_customer()
+		_camera_transition.tween_property(_camera, "global_transform", _barber.get_node("ApproachView").global_transform, 0.8)
+		_camera_transition.tween_property(_camera, "global_transform", _barber.get_node("PortraitView").global_transform, 0.65)
+		_camera_transition.parallel().tween_property(_camera, "fov", _barber.PORTRAIT_FOV, 0.65)
+	else:
+		_camera_transition.tween_property(_camera, "global_transform", _barber.get_node("ApproachView").global_transform, 0.45)
+		_camera_transition.tween_property(_camera, "global_transform", _overview_transform, 0.8)
+		_camera_transition.parallel().tween_property(_camera, "fov", _overview_fov, 0.8)
+		_camera_transition.tween_callback(_barber.hide_customer)
 
 
 # screens
@@ -178,7 +212,12 @@ func _open_code_prompt() -> void:
 
 func _show_settings() -> void:
 	_set_control("menu_settings_prompts", "button_text", "Gameplay Prompts: %s" % ("On" if Settings.show_movement_prompts else "Off"))
+	_set_control("menu_settings_night_mode_label", "text", "Night Mode: %s" % ("On" if Settings.night_mode else "Off"))
 	_menu_screen.show_page("Settings")
+
+
+func _show_character_settings() -> void:
+	_menu_screen.show_page("Character")
 
 
 func _show_video_settings() -> void:
@@ -260,7 +299,9 @@ const _TURN_SPEED_STEP := 0.1
 func _set_night_mode() -> void:
 	Settings.night_mode = not Settings.night_mode # toggle
 	Settings.save_settings()
-	_set_control("menu_settings_night_mode", "button_text", "Night Mode: %s" % ("On" if Settings.night_mode else "Off"))
+	$Main.hide_night = not Settings.night_mode
+	print($Main.hide_night)
+	_set_control("menu_settings_night_mode_label", "text", "Night Mode: %s" % ("On" if Settings.night_mode else "Off"))
 
 func _set_camera_height(value: float) -> String:
 	Settings.camera_hover_height = clampf(value, _CAMERA_HEIGHT_MIN, _CAMERA_HEIGHT_MAX)

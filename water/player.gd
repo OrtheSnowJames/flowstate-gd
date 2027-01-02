@@ -56,6 +56,7 @@ const _LIFEGUARD_MOMENTUM_LOSS_MULT := 0.5
 const _LIFEGUARD_WATER_WALL_BLOCK_REDUCTION := 0.1 # the kickboard block 90 of the hit never lands
 
 const _CHARACTER_MESH := preload("res://blender/basic_character.blend")
+const Hairstyles := preload("res://water/player/hairstyles.gd")
 # Keep the imported character's feet at the bottom of the 2.2 m capsule.
 const _CHARACTER_TRANSFORM := Transform3D(Basis(Vector3(1.25, 0, 0), Vector3(0, 1.25, 0), Vector3(0, 0, 1.25)), Vector3(0, -0.9, 0))
 # The authored swim pose points left of the rig's forward axis.
@@ -211,6 +212,18 @@ var _balloon_damage := false
 @export var water_power_momentum_bonus: float = 1.5
 # diminishing returns on the momentum bonus same idiom and same reasoning as jump_momentum_exponent above
 @export_range(0.1, 1.0, 0.01) var water_power_momentum_exponent: float = 0.6
+
+@export_group("Appearance")
+@export_enum("Swept Quiff", "Side Part", "Short Crop", "Spiky", "Long") var hair_style := 0:
+	set(value):
+		hair_style = clampi(value, 0, Hairstyles.STYLE_NAMES.size() - 1)
+		if is_node_ready():
+			_apply_hairstyle()
+@export_enum("Brown", "Blond") var hair_color := 0:
+	set(value):
+		hair_color = clampi(value, 0, Hairstyles.COLOR_NAMES.size() - 1)
+		if is_node_ready():
+			_apply_hairstyle()
 
 @export_group("Teams")
 # which side this body plays for drives the bodys colour see _apply_team_colors every white
@@ -491,6 +504,7 @@ func _ready() -> void:
 
 	# saved camera turning settings before any of it gets used below camera_hover_height in particular
 	Settings.apply_to(self)
+	_apply_hairstyle()
 
 	# free cursor not locked to the window a d turn the camera now see
 	if take_over_camera:
@@ -527,6 +541,10 @@ func _apply_lifeguard_loadout() -> void:
 
 func _apply_mesh_for_lifeguard() -> void:
 	Appearance._apply_mesh_for_lifeguard(self)
+
+
+func _apply_hairstyle() -> void:
+	Hairstyles.apply($blockbench_export, hair_style, hair_color)
 
 
 func _apply_team_colors() -> void:

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://ccwaxup51rd3x"]
 
+[ext_resource type="Script" uid="uid://d4h44xrcjev6c" path="res://other_scripts/turn_off_ocean2_stuff.gd" id="1_chncs"]
 [ext_resource type="PackedScene" uid="uid://08n5dh6pu5yw" path="res://blender/ocean2_pool.blend" id="1_pool"]
 [ext_resource type="PackedScene" uid="uid://b8m5jinlotlkw" path="res://blender/pool_cabana.blend" id="2_cabana"]
 [ext_resource type="PackedScene" uid="uid://c7vy720o68sdr" path="res://blender/pool_lounger.blend" id="3_chair"]
@@ -17,7 +18,6 @@
 [ext_resource type="Script" uid="uid://iakvtj364g6q" path="res://addons/deformablemesh/dm_deformable_mesh.gd" id="15_gtcof"]
 [ext_resource type="ArrayMesh" uid="uid://b3o4hmiksh4it" path="res://addons/deformablemesh/dm_debug_sphere_mesh.tres" id="16_0dejp"]
 [ext_resource type="Script" uid="uid://c0qauxqxaunnv" path="res://addons/deformablemesh/dm_std_deformer.gd" id="17_2buma"]
-[ext_resource type="PackedScene" uid="uid://dh1pw37k7seso" path="res://blender/scoreboard_2.blend" id="18_l5cwv"]
 [ext_resource type="Script" uid="uid://cdfj24fvt3iky" path="res://water/player_hud.gd" id="19_nwawv"]
 [ext_resource type="Texture2D" uid="uid://cniixylcjhie3" path="res://img/bars/momentum_under.png" id="20_8tjm6"]
 [ext_resource type="Texture2D" uid="uid://cnjp4bd20wyxi" path="res://img/bars/momentum_progress.png" id="21_chncs"]
@@ -34,6 +34,8 @@
 [ext_resource type="Texture2D" uid="uid://cylh80ax842th" path="res://img/svg/moves/water_pelt.svg" id="32_i73aq"]
 [ext_resource type="Texture2D" uid="uid://bcr8pkwywownb" path="res://img/svg/moves/dodge.svg" id="33_1vci0"]
 [ext_resource type="Script" uid="uid://brqtpmxn6d875" path="res://other_scripts/neon_liner.gd" id="34_8tjm6"]
+[ext_resource type="PackedScene" uid="uid://dgpqc2uyer2tm" path="res://water/props/scoreboard_2.tscn" id="34_chncs"]
+[ext_resource type="PackedScene" uid="uid://gosqp7wyjpb5" path="res://water/props/barber.tscn" id="35_barber"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.23, 0.49, 0.72, 1)
@@ -193,6 +195,7 @@ emission_enabled = true
 emission_energy_multiplier = 12.69
 
 [node name="Main" type="Node3D" unique_id=287469867]
+script = ExtResource("1_chncs")
 
 [node name="Players" type="Node" parent="." unique_id=635783665]
 
@@ -211,6 +214,9 @@ shadow_enabled = true
 directional_shadow_max_distance = 110.0
 
 [node name="Pool" parent="." unique_id=922151796 instance=ExtResource("1_pool")]
+
+[node name="Lawn" parent="Pool/Ocean2Pool" parent_id_path=PackedInt32Array(922151796, 328540139) index="6" unique_id=2075335300]
+visible = false
 
 [node name="PoolFloor" parent="Pool/Ocean2Pool" parent_id_path=PackedInt32Array(922151796, 328540139) index="8" unique_id=2095261297 groups=["shallow_floor"]]
 
@@ -461,7 +467,6 @@ mesh = SubResource("FlagCloth")
 [node name="OverviewCamera" type="Camera3D" parent="." unique_id=2070772662]
 transform = Transform3D(0.8637476, -0.32680455, 0.3835869, 0, 0.7611988, 0.64851856, -0.5039247, -0.56015635, 0.65748364, 28, 48, 48)
 projection = 1
-current = true
 size = 57.0
 near = 0.1
 far = 250.0
@@ -470,8 +475,8 @@ far = 250.0
 transform = Transform3D(-397873.94, 0, -41746.33, 65.69025, -3.7410808, -623.9261, -41818.19, -0.0058766925, 397189.22, 0, 1703.1548, 0)
 mesh = SubResource("BoxMesh_jvmc4")
 
-[node name="DeformableMeshInstance3D" type="MeshInstance3D" parent="." unique_id=1064690093 node_paths=PackedStringArray("deformers")]
-transform = Transform3D(-52.736885, 0, 998.60846, 0, 1000, 0, -998.60846, 0, -52.736885, 149.97887, 150.00598, -41.81153)
+[node name="night_thing" type="MeshInstance3D" parent="." unique_id=1064690093 node_paths=PackedStringArray("deformers")]
+transform = Transform3D(-52.736885, 0, 998.60846, 0, 1000, 0, -998.60846, 0, -52.736885, 149.81921, 133.85657, -41.75152)
 material_override = SubResource("ShaderMaterial_a1n1y")
 cast_shadow = 0
 gi_mode = 0
@@ -481,16 +486,13 @@ original_mesh = SubResource("BoxMesh_mgfj3")
 deformers = [NodePath("StandardDeformer")]
 metadata/_custom_type_script = "uid://iakvtj364g6q"
 
-[node name="StandardDeformer" type="MeshInstance3D" parent="DeformableMeshInstance3D" unique_id=755278672]
+[node name="StandardDeformer" type="MeshInstance3D" parent="night_thing" unique_id=755278672]
 mesh = ExtResource("16_0dejp")
 script = ExtResource("17_2buma")
 main_axis = 0
 second_axis = 2
 bending_angle = 360
 metadata/_custom_type_script = "uid://c0qauxqxaunnv"
-
-[node name="scoreboard_2" parent="." unique_id=1532799212 instance=ExtResource("18_l5cwv")]
-transform = Transform3D(0.3403988, 0, -0.36623582, 0, 0.5, 0, 0.36623582, 0, 0.3403988, -8.72333, 0.43628883, -9.834031)
 
 [node name="gui" type="CanvasLayer" parent="." unique_id=1506922233 node_paths=PackedStringArray("water_power", "water_attack", "water_wall", "water_counter", "water_pelt", "dodge")]
 script = ExtResource("19_nwawv")
@@ -642,5 +644,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9312363, 0, -3.737268)
 mesh = SubResource("PlaneMesh_058c6")
 surface_material_override/0 = SubResource("StandardMaterial3D_3s81a")
 script = ExtResource("34_8tjm6")
+
+[node name="Scoreboard" parent="." unique_id=1444004383 instance=ExtResource("34_chncs")]
+transform = Transform3D(0.68072087, 0, -0.73254293, 0, 1, 0, 0.73254293, 0, 0.68072087, -8.712395, 1.5328778, -8.84613)
+
+[node name="BarberShop" parent="." instance=ExtResource("35_barber")]
+position = Vector3(-24.8, 0.16, -19.5)
 
 [editable path="Pool"]
