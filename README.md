@@ -1,5 +1,7 @@
 # Flowstate
 
+This readme does NOT cover flowstate 2, which is what is currently in development right now.
+
 After going to the pool, have you ever wanted to do your crazy water fights online?
 Well now you can! Introducing Flowstate! (I hastily made this name up)
 
